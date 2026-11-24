@@ -1,0 +1,41 @@
+{
+    "Linear Regression": {
+        "train": {
+            "MAE": 23.6205,
+            "RMSE": 30.6013,
+            "R2": 0.9392
+        },
+        "test": {
+            "MAE": 23.8029,
+            "RMSE": 30.2177,
+            "R2": 0.9402
+        },
+        "cv_mae": 23.8087
+    },
+    "Random Forest Regressor": {
+        "train": {
+            "MAE": 2.0363,
+            "RMSE": 3.034,
+            "R2": 0.9994
+        },
+        "test": {
+            "MAE": 4.8664,
+            "RMSE": 6.8776,
+            "R2": 0.9969
+        },
+        "cv_mae": 5.0118
+    },
+    "Gradient Boosting Regressor": {
+        "train": {
+            "MAE": 2.8283,
+            "RMSE": 3.7828,
+            "R2": 0.9991
+        },
+        "test": {
+            "MAE": 4.8181,
+            "RMSE": 6.8164,
+            "R2": 0.997
+        },
+        "cv_mae": 4.9165
+    }
+}

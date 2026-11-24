@@ -1,0 +1,38 @@
+{
+    "groups": {
+        "High": {
+            "sample_size": 200,
+            "percentage_of_test": 33.33,
+            "MAE": 3.3142,
+            "RMSE": 4.703,
+            "Mean_Prediction_Error_Bias": 0.3261,
+            "Median_Absolute_Error": 2.51,
+            "Std_Absolute_Error": 3.3367,
+            "Max_Absolute_Error": 27.39
+        },
+        "Medium": {
+            "sample_size": 200,
+            "percentage_of_test": 33.33,
+            "MAE": 4.6154,
+            "RMSE": 6.2678,
+            "Mean_Prediction_Error_Bias": -0.348,
+            "Median_Absolute_Error": 3.305,
+            "Std_Absolute_Error": 4.2406,
+            "Max_Absolute_Error": 21.71
+        },
+        "Low": {
+            "sample_size": 200,
+            "percentage_of_test": 33.33,
+            "MAE": 6.5246,
+            "RMSE": 8.831,
+            "Mean_Prediction_Error_Bias": 0.6477,
+            "Median_Absolute_Error": 5.52,
+            "Std_Absolute_Error": 5.9512,
+            "Max_Absolute_Error": 27.57
+        }
+    },
+    "fairness_gap": 3.2104,
+    "relative_disparity_percent": 96.87,
+    "interpretation": "Statistically observable predictive disparity detected. The Low-Monitoring group experiences a higher average absolute error of +3.21 AQI points (96.87% higher error than High-Monitoring localities). This confirms Objective 2 hypothesis: localities with sparser monitoring infrastructure suffer from degraded model precision, demonstrating an environmental equity gap.",
+    "academic_disclosure": "These empirical measurements evaluate algorithmic accuracy disparities. In real-world deployments, sparse monitoring exacerbates exposure misclassification in vulnerable communities. Infrastructure investments should prioritize low-density monitoring zones."
+}

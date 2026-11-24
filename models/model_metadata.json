@@ -1,0 +1,55 @@
+{
+    "model_name": "Gradient Boosting Regressor",
+    "selected_timestamp": "2026-11-24 15:43:09",
+    "random_seed": 42,
+    "num_training_samples": 2400,
+    "num_test_samples": 600,
+    "raw_features": [
+        "temperature_c",
+        "relative_humidity_pct",
+        "wind_speed_mps",
+        "wind_direction_deg",
+        "rainfall_mm",
+        "pm2_5_ugm3",
+        "pm10_ugm3",
+        "no2_ugm3",
+        "so2_ugm3",
+        "co_mgm3",
+        "o3_ugm3",
+        "station_density_per_sqkm",
+        "ventilation_index",
+        "temp_humidity_index",
+        "rain_scavenging_factor",
+        "pm_ratio",
+        "combustion_pollutant_sum"
+    ],
+    "categorical_features": [
+        "monitoring_density_category"
+    ],
+    "transformed_features": [
+        "temperature_c",
+        "relative_humidity_pct",
+        "wind_speed_mps",
+        "wind_direction_deg",
+        "rainfall_mm",
+        "pm2_5_ugm3",
+        "pm10_ugm3",
+        "no2_ugm3",
+        "so2_ugm3",
+        "co_mgm3",
+        "o3_ugm3",
+        "station_density_per_sqkm",
+        "ventilation_index",
+        "temp_humidity_index",
+        "rain_scavenging_factor",
+        "pm_ratio",
+        "combustion_pollutant_sum",
+        "monitoring_density_category_Low",
+        "monitoring_density_category_Medium"
+    ],
+    "best_metrics": {
+        "MAE": 4.8181,
+        "RMSE": 6.8164,
+        "R2": 0.997
+    }
+}

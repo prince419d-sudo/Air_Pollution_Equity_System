@@ -2,7 +2,7 @@
 
 **Smart India Hackathon 2026 (SIH 2026) | Problem ID: SIH26082**  
 **Course:** AI Foundations (Course Outcomes: CO3, CO4, CO5)  
-**Role:** First-Year B.Tech Computer Science & Engineering (AI Foundations Capstone)
+**Role:** Second-Year B.Tech Computer Science & Engineering (AI Foundations Capstone)
 
 ---
 

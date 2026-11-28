@@ -79,7 +79,7 @@ def _get_locality_metadata():
 
 
 def render_prediction():
-    theme = st.session_state.get("theme", "Dark")
+    theme = st.session_state.get("theme", "Light")
     t = get_tokens(theme)
 
     # Initialize Prediction Service
@@ -97,15 +97,13 @@ def render_prediction():
     <div class="hero-banner" style="padding:1.8rem 2rem; margin-bottom:1rem;">
         <div style="position:relative;z-index:1;">
             <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;
-                color:{t['--accent-cyan']};font-weight:700;margin-bottom:0.4rem;">
+                color:#2563EB;font-weight:700;margin-bottom:0.4rem;">
                 AI Prediction Engine · GBR Champion
             </div>
-            <h1 style="margin:0;font-size:1.7rem !important;background:linear-gradient(135deg,
-                {t['--text-primary']},{t['--accent-blue']});-webkit-background-clip:text;
-                -webkit-text-fill-color:transparent;background-clip:text;">
+            <h1 style="margin:0;font-size:1.75rem !important;color:#172B4D;">
                 🔮 Prediction Studio
             </h1>
-            <p style="margin:0.5rem 0 0;font-size:0.85rem;color:{t['--text-secondary']};">
+            <p style="margin:0.5rem 0 0;font-size:0.88rem;color:#64748B;">
                 Enter environmental & meteorological telemetry to generate localized AQI predictions
                 with calibrated prediction intervals, multi-factor data confidence, and health advisories.
             </p>
@@ -119,8 +117,8 @@ def render_prediction():
     with left_col:
         # ── STEP 1: Location ─────────────────────────────────────────
         st.markdown(f"""
-        <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;
-            font-weight:700;color:{t['--accent-blue']};margin-bottom:0.4rem;">
+        <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;
+            font-weight:700;color:#2563EB;margin-bottom:0.4rem;">
             Step 1 — Location & Monitoring Density
         </div>""", unsafe_allow_html=True)
 
@@ -129,22 +127,22 @@ def render_prediction():
         lat, lon = coord_map.get(locality, (28.63, 77.21))
         density_val = float(density_val_map.get(locality, 3.0))
 
-        density_colors = {"High": "#10b981", "Medium": "#f59e0b", "Low": "#ef4444"}
+        density_colors = {"High": "#16A34A", "Medium": "#F59E0B", "Low": "#EF4444"}
         st.markdown(f"""
         <div style="display:flex;gap:10px;align-items:center;margin-bottom:1rem;flex-wrap:wrap;">
             <span style="font-size:0.78rem;color:{t['--text-muted']};">
                 📍 {lat:.4f}°N, {lon:.4f}°E
             </span>
-            <span class="metric-pill" style="background:{density_colors.get(density, '#f59e0b')}22;
-                color:{density_colors.get(density, '#f59e0b')};border:1px solid {density_colors.get(density, '#f59e0b')}44;">
+            <span class="metric-pill" style="background:{density_colors.get(density, '#F59E0B')}15;
+                color:{density_colors.get(density, '#F59E0B')};border:1px solid {density_colors.get(density, '#F59E0B')}44;font-weight:700;border-radius:999px;padding:3px 10px;font-size:0.72rem;">
                 {density} Density ({density_val:.1f} stations/km²)
             </span>
         </div>""", unsafe_allow_html=True)
 
         # ── STEP 2: Weather ──────────────────────────────────────────
         st.markdown(f"""
-        <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;
-            font-weight:700;color:{t['--accent-blue']};margin-bottom:0.4rem;margin-top:0.8rem;">
+        <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;
+            font-weight:700;color:#2563EB;margin-bottom:0.4rem;margin-top:0.8rem;">
             Step 2 — Meteorological Parameters
         </div>""", unsafe_allow_html=True)
 
@@ -163,27 +161,27 @@ def render_prediction():
         scavenging = np.exp(-rainfall / 8.0)
 
         st.markdown(f"""
-        <div style="background:{t['--bg-elevated']};border:1px solid {t['--border']};
-            border-radius:12px;padding:0.8rem 1rem;margin:0.5rem 0;
-            display:flex;gap:1.5rem;flex-wrap:wrap;">
+        <div style="background:#FFFFFF;border:1px solid #E2E8F0;
+            border-radius:12px;padding:0.85rem 1rem;margin:0.6rem 0;
+            display:flex;gap:1.5rem;flex-wrap:wrap;box-shadow:0 1px 3px rgba(23,43,77,0.04);">
             <div>
                 <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;
-                    color:{t['--text-muted']};">Ventilation Index</div>
-                <div style="font-size:1.1rem;font-weight:800;color:{t['--accent-cyan']};">
+                    color:{t['--text-muted']};font-weight:600;">Ventilation Index</div>
+                <div style="font-size:1.15rem;font-weight:800;color:#0EA5E9;">
                     {vent_idx:.2f}
                 </div>
             </div>
             <div>
                 <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;
-                    color:{t['--text-muted']};">Stagnation Index</div>
-                <div style="font-size:1.1rem;font-weight:800;color:{t['--accent-purple']};">
+                    color:{t['--text-muted']};font-weight:600;">Stagnation Index</div>
+                <div style="font-size:1.15rem;font-weight:800;color:#7C3AED;">
                     {stagnation:.1f}
                 </div>
             </div>
             <div>
                 <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;
-                    color:{t['--text-muted']};">Rain Scavenging</div>
-                <div style="font-size:1.1rem;font-weight:800;color:{t['--accent-green']};">
+                    color:{t['--text-muted']};font-weight:600;">Rain Scavenging</div>
+                <div style="font-size:1.15rem;font-weight:800;color:#16A34A;">
                     {scavenging:.2f}
                 </div>
             </div>
@@ -268,27 +266,27 @@ def render_prediction():
         with g2:
             st.plotly_chart(
                 gauge_chart(conf_score, "Data Confidence Score", 0, 100, theme, thresholds=[
-                    (0,  40,  "#ef4444"),
-                    (40, 65,  "#f59e0b"),
-                    (65, 80,  "#f97316"),
-                    (80, 100, "#10b981"),
+                    (0,  40,  "#EF4444"),
+                    (40, 65,  "#F59E0B"),
+                    (65, 80,  "#F97316"),
+                    (80, 100, "#16A34A"),
                 ]),
                 use_container_width=True,
             )
 
         # ── AQI badge + Health Advisory ──────────────────────────────
         st.markdown(f"""
-        <div style="background:{col_hex}18;border:1px solid {col_hex}44;
+        <div style="background:{col_hex}10;border:1px solid {col_hex}33;
             border-left:5px solid {col_hex};border-radius:12px;
-            padding:1rem 1.2rem;margin-bottom:0.8rem;">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.5rem;flex-wrap:wrap;">
-                <span style="font-size:1.5rem;">{icon}</span>
-                <span style="font-size:1.1rem;font-weight:800;color:{col_hex};">{cat}</span>
-                <span style="font-size:1.6rem;font-weight:900;color:{t['--text-primary']};margin-left:auto;">
+            padding:1rem 1.25rem;margin-bottom:0.8rem;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.4rem;flex-wrap:wrap;">
+                <span style="font-size:1.4rem;">{icon}</span>
+                <span style="font-size:1.15rem;font-weight:800;color:{col_hex};">{cat}</span>
+                <span style="font-size:1.6rem;font-weight:800;color:#172B4D;margin-left:auto;">
                     AQI {aqi_pred:.1f}
                 </span>
             </div>
-            <p style="margin:0;font-size:0.82rem;color:{t['--text-secondary']};">{advice_text}</p>
+            <p style="margin:0;font-size:0.85rem;color:#64748B;line-height:1.5;">{advice_text}</p>
         </div>
         """, unsafe_allow_html=True)
 

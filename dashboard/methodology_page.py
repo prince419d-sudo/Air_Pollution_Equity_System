@@ -14,7 +14,7 @@ BASE = Path(__file__).parent.parent
 
 
 def render_methodology():
-    theme = st.session_state.get("theme", "Dark")
+    theme = st.session_state.get("theme", "Light")
     t = get_tokens(theme)
 
     # ── Hero ─────────────────────────────────────────────────────────
@@ -22,15 +22,13 @@ def render_methodology():
     <div class="hero-banner" style="padding:1.8rem 2rem;margin-bottom:1rem;">
         <div style="position:relative;z-index:1;">
             <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;
-                color:{t['--accent-cyan']};font-weight:700;margin-bottom:0.4rem;">
-                Academic Documentation · SIH26082
+                color:#2563EB;font-weight:700;margin-bottom:0.4rem;">
+                Academic Documentation · SIH26082 · Methodology
             </div>
-            <h1 style="margin:0;font-size:1.7rem !important;background:linear-gradient(135deg,
-                {t['--text-primary']},{t['--accent-cyan']});-webkit-background-clip:text;
-                -webkit-text-fill-color:transparent;background-clip:text;">
+            <h1 style="margin:0;font-size:1.75rem !important;color:#172B4D;">
                 📚 Methodology &amp; Objectives
             </h1>
-            <p style="margin:0.5rem 0 0;font-size:0.85rem;color:{t['--text-secondary']};">
+            <p style="margin:0.5rem 0 0;font-size:0.88rem;color:#64748B;">
                 Complete academic documentation: objectives, mathematical framework,
                 justice analysis methodology, ethical considerations, and system architecture.
             </p>

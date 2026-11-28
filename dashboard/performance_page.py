@@ -25,7 +25,7 @@ def _load():
 
 
 def render_performance():
-    theme = st.session_state.get("theme", "Dark")
+    theme = st.session_state.get("theme", "Light")
     t = get_tokens(theme)
 
     try:
@@ -58,15 +58,13 @@ def render_performance():
     <div class="hero-banner" style="padding:1.8rem 2rem;margin-bottom:1rem;">
         <div style="position:relative;z-index:1;">
             <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;
-                color:{t['--accent-green']};font-weight:700;margin-bottom:0.4rem;">
-                ML Validation · Model Benchmarking
+                color:#16A34A;font-weight:700;margin-bottom:0.4rem;">
+                ML Validation · Rigorous Model Benchmarking
             </div>
-            <h1 style="margin:0;font-size:1.7rem !important;background:linear-gradient(135deg,
-                {t['--text-primary']},{t['--accent-green']});-webkit-background-clip:text;
-                -webkit-text-fill-color:transparent;background-clip:text;">
+            <h1 style="margin:0;font-size:1.75rem !important;color:#172B4D;">
                 📊 Model Performance
             </h1>
-            <p style="margin:0.5rem 0 0;font-size:0.85rem;color:{t['--text-secondary']};">
+            <p style="margin:0.5rem 0 0;font-size:0.88rem;color:#64748B;">
                 Benchmarking of three regression models with measured validation metrics.
                 Champion selected on test R² and cross-validated MAE.
             </p>

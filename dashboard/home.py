@@ -86,7 +86,7 @@ def _load_data():
 
 
 def render_home():
-    theme = st.session_state.get("theme", "Dark")
+    theme = st.session_state.get("theme", "Light")
     t = get_tokens(theme)
 
     try:
@@ -109,10 +109,10 @@ def render_home():
     st.markdown(f"""
     <div class="notification-bar">
         <span class="pulse-dot"></span>
-        <span style="color:{t['--accent-green']};font-weight:700;">SYSTEM LIVE</span>
+        <span style="color:#16A34A;font-weight:700;">SYSTEM LIVE</span>
         &nbsp;·&nbsp; GBR Champion · R²={r2:.4f} · MAE={mae:.2f}
         &nbsp;·&nbsp;
-        <span style="color:{t['--accent-red']};font-weight:700;">
+        <span style="color:#DC2626;font-weight:700;">
             ⚠ Fairness Alert: Low-density MAE +{gap:.2f} AQI higher than High-density
         </span>
         &nbsp;·&nbsp; {n_rec:,} records · {n_loc} monitored zones
@@ -122,39 +122,38 @@ def render_home():
     # ── Hero Banner ────────────────────────────────────────────────────
     st.markdown(f"""
     <div class="hero-banner">
-        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; position:relative; z-index:1;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.2rem; position:relative; z-index:1;">
             <div>
                 <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase;
-                    letter-spacing:0.12em; color:{t['--accent-cyan']}; margin-bottom:0.5rem;">
-                    SIH 2026 · Problem SIH26082
+                    letter-spacing:0.12em; color:#2563EB; margin-bottom:0.4rem;">
+                    SIH 2026 · Problem SIH26082 · Decision Support
                 </div>
-                <h1 style="margin:0; font-size:1.9rem !important; background:linear-gradient(135deg,{t['--text-primary']},{t['--accent-cyan']});
-                    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">
-                    Weather-Aware Air-Quality<br>Equity Analysis
+                <h1 style="margin:0; font-size:1.95rem !important; color:#172B4D; line-height:1.2;">
+                    Weather-Aware Air-Quality<br><span style="color:#2563EB;">Equity Analysis System</span>
                 </h1>
-                <p style="margin:0.7rem 0 0; font-size:0.9rem; color:{t['--text-secondary']}; max-width:520px;">
-                    AI-powered localized AQI prediction with fairness evaluation across
-                    monitoring-density tiers — supporting environmental justice decision-making.
+                <p style="margin:0.7rem 0 0; font-size:0.92rem; color:#64748B; max-width:540px; line-height:1.6;">
+                    Enterprise AI platform for localized AQI forecasting with built-in fairness auditing
+                    across monitoring-density tiers to power equitable environmental decision-making.
                 </p>
             </div>
-            <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-                <div style="text-align:center; padding:0.8rem 1.4rem;
-                    background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3);
-                    border-radius:14px;">
-                    <div style="font-size:1.6rem;font-weight:800;color:#10b981;">{r2:.4f}</div>
-                    <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:{t['--text-muted']};">R² Score</div>
+            <div style="display:flex; gap:0.9rem; flex-wrap:wrap;">
+                <div style="text-align:center; padding:0.85rem 1.4rem;
+                    background:#F0FDF4; border:1px solid #BBF7D0;
+                    border-radius:14px; box-shadow:0 1px 3px rgba(22,163,74,0.08);">
+                    <div style="font-size:1.65rem;font-weight:800;color:#16A34A;">{r2:.4f}</div>
+                    <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#64748B;">R² Accuracy</div>
                 </div>
-                <div style="text-align:center; padding:0.8rem 1.4rem;
-                    background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.3);
-                    border-radius:14px;">
-                    <div style="font-size:1.6rem;font-weight:800;color:#ef4444;">+{gap:.2f}</div>
-                    <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:{t['--text-muted']};">Fairness Gap</div>
+                <div style="text-align:center; padding:0.85rem 1.4rem;
+                    background:#FEF2F2; border:1px solid #FECACA;
+                    border-radius:14px; box-shadow:0 1px 3px rgba(239,68,68,0.08);">
+                    <div style="font-size:1.65rem;font-weight:800;color:#EF4444;">+{gap:.2f}</div>
+                    <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#64748B;">Fairness Gap</div>
                 </div>
-                <div style="text-align:center; padding:0.8rem 1.4rem;
-                    background:rgba(59,130,246,0.12); border:1px solid rgba(59,130,246,0.3);
-                    border-radius:14px;">
-                    <div style="font-size:1.6rem;font-weight:800;color:{t['--accent-blue']};">{n_rec:,}</div>
-                    <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:{t['--text-muted']};">Records</div>
+                <div style="text-align:center; padding:0.85rem 1.4rem;
+                    background:#EFF6FF; border:1px solid #BFDBFE;
+                    border-radius:14px; box-shadow:0 1px 3px rgba(37,99,235,0.08);">
+                    <div style="font-size:1.65rem;font-weight:800;color:#2563EB;">{n_rec:,}</div>
+                    <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#64748B;">Validated Records</div>
                 </div>
             </div>
         </div>
@@ -192,7 +191,7 @@ def render_home():
     with col_left:
         section_header("🗺️", "Locality AQI Map", "Spatial distribution of predicted AQI across monitored zones")
 
-        density_colors = {"High": "#10b981", "Medium": "#f59e0b", "Low": "#ef4444"}
+        density_colors = {"High": "#16A34A", "Medium": "#F59E0B", "Low": "#EF4444"}
         locality_df = (df.groupby("locality")
                          .agg(
                              lat=("latitude", "mean"),
@@ -202,23 +201,33 @@ def render_home():
                          )
                          .reset_index())
 
-        locality_df["color"] = locality_df["density"].map(lambda d: density_colors.get(d, "#f59e0b"))
+        # Clean invalid coordinates and ensure numeric types
+        locality_df["lat"] = pd.to_numeric(locality_df["lat"], errors="coerce")
+        locality_df["lon"] = pd.to_numeric(locality_df["lon"], errors="coerce")
+        locality_df = locality_df.dropna(subset=["lat", "lon"])
+        locality_df = locality_df[(locality_df["lat"].between(-90, 90)) & (locality_df["lon"].between(-180, 180))]
+
+        locality_df["color"] = locality_df["density"].map(lambda d: density_colors.get(d, "#F59E0B"))
         locality_df["cat"], _ = zip(*locality_df["aqi"].map(aqi_category_color))
 
         fig_map = go.Figure()
+        use_scattermap = hasattr(go, "Scattermap")
+        TraceClass = go.Scattermap if use_scattermap else getattr(go, "Scattermapbox", go.Scatter)
+
         for density, grp in locality_df.groupby("density"):
-            fig_map.add_trace(go.Scattermapbox(
+            fig_map.add_trace(TraceClass(
                 lat=grp["lat"],
                 lon=grp["lon"],
                 mode="markers+text",
                 marker=dict(
-                    size=grp["aqi"].apply(lambda x: max(14, min(32, x / 12))),
-                    color=density_colors.get(density, "#f59e0b"),
-                    opacity=0.88,
+                    size=grp["aqi"].apply(lambda x: max(14, min(30, x / 12))),
+                    color=density_colors.get(density, "#F59E0B"),
+                    opacity=0.92,
                     sizemode="diameter",
                 ),
                 text=grp["locality"],
                 textposition="top right",
+                textfont=dict(family="Plus Jakarta Sans, sans-serif", size=10, color=t["--text-primary"]),
                 customdata=np.stack([grp["aqi"], grp["density"], grp["cat"]], axis=-1),
                 hovertemplate=(
                     "<b>%{text}</b><br>"
@@ -231,24 +240,30 @@ def render_home():
 
         center_lat = float(locality_df["lat"].mean()) if len(locality_df) > 0 else 28.63
         center_lon = float(locality_df["lon"].mean()) if len(locality_df) > 0 else 77.21
-        map_style = "carto-darkmatter" if theme == "Dark" else "carto-positron"
+        map_style = "carto-positron"
+
+        map_config = dict(
+            style=map_style,
+            zoom=9.3,
+            center=dict(lat=center_lat, lon=center_lon),
+        )
+
+        if use_scattermap:
+            fig_map.update_layout(map=map_config)
+        else:
+            fig_map.update_layout(mapbox=map_config)
 
         fig_map.update_layout(
-            mapbox=dict(
-                style=map_style,
-                zoom=9.3,
-                center=dict(lat=center_lat, lon=center_lon),
-            ),
             paper_bgcolor=t["--plotly-bg"],
             plot_bgcolor=t["--plotly-bg"],
-            font=dict(family="Inter", color=t["--plotly-text"]),
+            font=dict(family="Plus Jakarta Sans, sans-serif", color=t["--plotly-text"]),
             height=370,
             margin=dict(l=0, r=0, t=0, b=0),
             legend=dict(
-                bgcolor=t["--bg-elevated"],
+                bgcolor="rgba(255, 255, 255, 0.92)",
                 bordercolor=t["--border"],
                 borderwidth=1,
-                font=dict(size=11),
+                font=dict(size=11, color=t["--text-primary"]),
                 yanchor="top",
                 y=0.98,
                 xanchor="left",
@@ -276,9 +291,9 @@ def render_home():
         summary["Max_AQI"]  = summary["Max_AQI"].round(1)
 
         def color_density(val):
-            if val == "High":   return "color: #10b981; font-weight:700;"
-            if val == "Medium": return "color: #f59e0b; font-weight:700;"
-            return "color: #ef4444; font-weight:700;"
+            if val == "High":   return "color: #16A34A; font-weight:700;"
+            if val == "Medium": return "color: #F59E0B; font-weight:700;"
+            return "color: #EF4444; font-weight:700;"
 
         def color_aqi(val):
             _, c = aqi_category_color(val)
@@ -297,7 +312,7 @@ def render_home():
     section_header("📈", "AQI Distribution by Monitoring Tier",
                    "Violin + box plot comparison across density groups")
 
-    tier_colors = {"High": "#10b981", "Medium": "#f59e0b", "Low": "#ef4444"}
+    tier_colors = {"High": "#16A34A", "Medium": "#F59E0B", "Low": "#EF4444"}
     fig_vio = go.Figure()
     for tier, col_hex in tier_colors.items():
         sub = df[df["monitoring_density_category"] == tier]["aqi"]

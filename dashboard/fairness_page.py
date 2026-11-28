@@ -25,7 +25,7 @@ def _load():
 
 
 def render_fairness():
-    theme = st.session_state.get("theme", "Dark")
+    theme = st.session_state.get("theme", "Light")
     t = get_tokens(theme)
 
     try:
@@ -54,34 +54,32 @@ def render_fairness():
     st.markdown(f"""
     <div class="hero-banner" style="padding:1.8rem 2rem;margin-bottom:1rem;">
         <div style="position:relative;z-index:1;display:flex;align-items:center;
-            justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+            justify-content:space-between;flex-wrap:wrap;gap:1.2rem;">
             <div>
                 <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;
-                    color:{t['--accent-red']};font-weight:700;margin-bottom:0.4rem;">
-                    Environmental Justice Analysis
+                    color:#DC2626;font-weight:700;margin-bottom:0.4rem;">
+                    Environmental Justice Analysis · Disparity Auditing
                 </div>
-                <h1 style="margin:0;font-size:1.7rem !important;background:linear-gradient(135deg,
-                    {t['--text-primary']},{t['--accent-red']});-webkit-background-clip:text;
-                    -webkit-text-fill-color:transparent;background-clip:text;">
+                <h1 style="margin:0;font-size:1.8rem !important;color:#172B4D;">
                     ⚖️ Fairness Audit
                 </h1>
-                <p style="margin:0.5rem 0 0;font-size:0.85rem;color:{t['--text-secondary']};">
+                <p style="margin:0.5rem 0 0;font-size:0.88rem;color:#64748B;max-width:560px;">
                     Investigating systematic prediction error disparities across air-quality
-                    monitoring density tiers — a core environmental justice metric.
+                    monitoring density tiers — quantifying equitable accuracy across vulnerable populations.
                 </p>
             </div>
-            <div style="text-align:center;padding:1.2rem 2rem;
-                background:rgba(239,68,68,0.15);border:2px solid rgba(239,68,68,0.4);
-                border-radius:16px;">
-                <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;
-                    color:{t['--text-muted']};margin-bottom:4px;">Fairness Gap (MAE)</div>
-                <div style="font-size:2.8rem;font-weight:900;color:#ef4444;line-height:1;">
+            <div style="text-align:center;padding:1.2rem 2.2rem;
+                background:#FEF2F2;border:1.5px solid #FECACA;
+                border-radius:16px;box-shadow:0 2px 8px rgba(239,68,68,0.08);">
+                <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;
+                    color:#64748B;font-weight:700;margin-bottom:4px;">Fairness Gap (MAE)</div>
+                <div style="font-size:2.8rem;font-weight:900;color:#EF4444;line-height:1;">
                     +{gap:.2f}
                 </div>
-                <div style="font-size:0.8rem;color:#ef4444;font-weight:700;">
+                <div style="font-size:0.8rem;color:#DC2626;font-weight:700;margin-top:2px;">
                     +{gap_pct:.1f}% above baseline
                 </div>
-                <div style="font-size:0.7rem;color:{t['--text-muted']};margin-top:4px;">
+                <div style="font-size:0.7rem;color:#94A3B8;margin-top:4px;">
                     Low vs High Density
                 </div>
             </div>
@@ -93,9 +91,9 @@ def render_fairness():
     section_header("📊", "Monitoring Tier Error Profiles", "Per-tier MAE, RMSE, and performance")
 
     tier_data = [
-        ("High",   "#10b981", high_mae, high_rmse, high_n, "✅ Best accuracy"),
-        ("Medium", "#f59e0b", med_mae,  med_rmse,  med_n,  "⚠️ Moderate drift"),
-        ("Low",    "#ef4444", low_mae,  low_rmse,   low_n,  "🚨 Highest error"),
+        ("High",   "#16A34A", high_mae, high_rmse, high_n, "✅ Best accuracy"),
+        ("Medium", "#F59E0B", med_mae,  med_rmse,  med_n,  "⚠️ Moderate drift"),
+        ("Low",    "#EF4444", low_mae,  low_rmse,   low_n,  "🚨 Highest error"),
     ]
 
     tc1, tc2, tc3 = st.columns(3)
@@ -147,7 +145,7 @@ def render_fairness():
         tiers   = ["High Density", "Medium Density", "Low Density"]
         maes    = [high_mae, med_mae, low_mae]
         rmses   = [high_rmse, med_rmse, low_rmse]
-        colors  = ["#10b981", "#f59e0b", "#ef4444"]
+        colors  = ["#16A34A", "#F59E0B", "#EF4444"]
 
         fig_bar = go.Figure()
         fig_bar.add_trace(go.Bar(
@@ -165,8 +163,8 @@ def render_fairness():
         fig_bar.update_layout(
             barmode="group", height=340,
             yaxis_title="Error (AQI)",
-            legend=dict(bgcolor=t["--bg-elevated"], bordercolor=t["--border"],
-                        borderwidth=1, font=dict(size=11)),
+            legend=dict(bgcolor="#FFFFFF", bordercolor=t["--border"],
+                        borderwidth=1, font=dict(size=11, color=t["--text-primary"])),
             margin=dict(l=50, r=20, t=40, b=50),
         )
         st.plotly_chart(fig_bar, use_container_width=True)
@@ -175,7 +173,7 @@ def render_fairness():
         section_header("📦", "AQI Error Distribution", "Box plot of residuals per tier")
 
         # Approximate residuals from AQI data for visualization
-        tier_colors = {"High": "#10b981", "Medium": "#f59e0b", "Low": "#ef4444"}
+        tier_colors = {"High": "#16A34A", "Medium": "#F59E0B", "Low": "#EF4444"}
         fig_box = go.Figure()
         for tier, col_hex in tier_colors.items():
             sub = df[df["monitoring_density_category"] == tier]["aqi"]
@@ -190,8 +188,8 @@ def render_fairness():
         apply_plotly_theme(fig_box, theme)
         fig_box.update_layout(
             height=340, yaxis_title="Prediction Error (AQI)",
-            legend=dict(bgcolor=t["--bg-elevated"], bordercolor=t["--border"],
-                        borderwidth=1, font=dict(size=11)),
+            legend=dict(bgcolor="#FFFFFF", bordercolor=t["--border"],
+                        borderwidth=1, font=dict(size=11, color=t["--text-primary"])),
         )
         st.plotly_chart(fig_box, use_container_width=True)
 
@@ -209,19 +207,19 @@ def render_fairness():
     })
 
     def style_tier(val):
-        if val == "High":   return "color:#10b981;font-weight:700;"
-        if val == "Medium": return "color:#f59e0b;font-weight:700;"
-        if val == "Low":    return "color:#ef4444;font-weight:700;"
+        if val == "High":   return "color:#16A34A;font-weight:700;"
+        if val == "Medium": return "color:#F59E0B;font-weight:700;"
+        if val == "Low":    return "color:#EF4444;font-weight:700;"
         return ""
 
     def style_gap(val):
         try:
             v = float(str(val).replace("+",""))
-            if v > 2: return "color:#ef4444;font-weight:700;"
-            if v > 0: return "color:#f59e0b;font-weight:700;"
+            if v > 2: return "color:#EF4444;font-weight:700;"
+            if v > 0: return "color:#F59E0B;font-weight:700;"
         except:
             pass
-        return "color:#10b981;font-weight:700;"
+        return "color:#16A34A;font-weight:700;"
 
     styler_fn = getattr(audit.style, "map", audit.style.applymap)
     styled_audit = (styler_fn(style_tier, subset=["Density Tier"])

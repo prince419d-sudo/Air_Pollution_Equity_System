@@ -37,7 +37,7 @@ def _load():
 
 
 def render_explainability():
-    theme = st.session_state.get("theme", "Dark")
+    theme = st.session_state.get("theme", "Light")
     t = get_tokens(theme)
 
     try:
@@ -69,17 +69,15 @@ def render_explainability():
     <div class="hero-banner" style="padding:1.8rem 2rem;margin-bottom:1rem;">
         <div style="position:relative;z-index:1;">
             <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;
-                color:{t['--accent-purple']};font-weight:700;margin-bottom:0.4rem;">
-                Model Explainability · XAI
+                color:#2563EB;font-weight:700;margin-bottom:0.4rem;">
+                Model Explainability · Explainable AI (XAI)
             </div>
-            <h1 style="margin:0;font-size:1.7rem !important;background:linear-gradient(135deg,
-                {t['--text-primary']},{t['--accent-purple']});-webkit-background-clip:text;
-                -webkit-text-fill-color:transparent;background-clip:text;">
+            <h1 style="margin:0;font-size:1.75rem !important;color:#172B4D;">
                 🔍 Explainability Dashboard
             </h1>
-            <p style="margin:0.5rem 0 0;font-size:0.85rem;color:{t['--text-secondary']};">
+            <p style="margin:0.5rem 0 0;font-size:0.88rem;color:#64748B;">
                 Understand why the model makes specific AQI predictions —
-                feature importances, sensitivity analysis, and physics-grounded explanations.
+                feature importances, sensitivity analysis, and physics-grounded interpretations.
             </p>
         </div>
     </div>

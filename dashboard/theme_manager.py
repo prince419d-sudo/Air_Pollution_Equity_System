@@ -569,10 +569,10 @@ div[data-testid="stRadio"] > div[role="radiogroup"] input[type="radio"] {{
     st.markdown(css, unsafe_allow_html=True)
 
 
-def render_sticky_top_navbar(active_page: str = "Overview") -> str:
+def render_sticky_top_navbar(active_page: str | None = None) -> str:
     """
     Renders an interactive sticky top navigation bar with dynamic page selection.
-    Uses st.pills / st.segmented_control if available, or lightweight pills to switch active_page.
+    Cleanly accepts an optional active_page argument, syncing with st.session_state["active_page"].
     """
     PAGES = [
         "Overview",
@@ -587,6 +587,9 @@ def render_sticky_top_navbar(active_page: str = "Overview") -> str:
         "Recommendations",
         "About Project",
     ]
+
+    if active_page is None:
+        active_page = st.session_state.get("active_page", "Overview")
 
     st.markdown("""
     <div class="top-nav-container">
@@ -608,7 +611,6 @@ def render_sticky_top_navbar(active_page: str = "Overview") -> str:
     # Dynamic Navigation Control
     nav_col = st.container()
     with nav_col:
-        # Check if pills or radio horizontal is best
         curr_idx = PAGES.index(active_page) if active_page in PAGES else 0
         selected = st.radio(
             "Navigation View",
@@ -618,6 +620,7 @@ def render_sticky_top_navbar(active_page: str = "Overview") -> str:
             label_visibility="collapsed",
             key="global_nav_radio"
         )
+    st.session_state["active_page"] = selected
     return selected
 
 

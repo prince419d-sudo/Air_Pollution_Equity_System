@@ -21,9 +21,9 @@ This dataset captures multi-pollutant environmental telemetry alongside localize
 | :--- | :--- | :--- | :--- | :--- |
 | `record_id` | String | `REC-XXXXXX` | Unique sequential observation identifier | `REC-000001` to `REC-003000` |
 | `locality_id` | String | Categorical | Unique administrative locality identifier | `LOC-01` to `LOC-12` |
-| `locality_name` | String | Text | Descriptive name of urban locality | e.g. Connaught Central Core, Bawana Rural Border |
-| `latitude` | Float | Decimal Degrees (°N) | Geographic latitude coordinate | 28.4950° to 28.8527° |
-| `longitude` | Float | Decimal Degrees (°E) | Geographic longitude coordinate | 76.9850° to 77.2980° |
+| `locality_name` | String | Text | Descriptive name of Punjab / LPU locality | e.g. LPU Campus (Chaheru, Phagwara), Jalandhar Civil Lines |
+| `latitude` | Float | Decimal Degrees (°N) | Geographic latitude coordinate (Doaba Punjab) | 31.0180° to 31.4410° |
+| `longitude` | Float | Decimal Degrees (°E) | Geographic longitude coordinate (Doaba Punjab) | 75.3821° to 75.7880° |
 | `timestamp` | Datetime | `YYYY-MM-DD HH:MM:SS` | Timestamp of observation | 2026-01-01 to 2026-04-03 |
 | `temperature_c` | Float | Celsius (°C) | Ambient dry-bulb air temperature | 5.0 to 48.0 °C |
 | `relative_humidity_pct` | Float | Percentage (%) | Relative humidity of air | 15.0% to 98.0% |

@@ -25,25 +25,25 @@ def generate_environmental_dataset(num_days: int = 120, samples_per_day: int = 2
     """
     np.random.seed(RANDOM_SEED)
 
-    # 12 Distinct Urban Localities with defined geographic and monitoring characteristics
+    # 12 Distinct Punjab / LPU & Surrounding Localities with defined geographic and monitoring characteristics
     localities = [
-        # High Density Localities (Central Business District, Tech Park, Industrial Corridor)
-        {"id": "LOC-01", "name": "Connaught Central Core", "lat": 28.6315, "lon": 77.2167, "density": 5.4, "tier": "High", "base_pollution": 1.25},
-        {"id": "LOC-02", "name": "Okhla Industrial Phase-III", "lat": 28.5355, "lon": 77.2728, "density": 4.8, "tier": "High", "base_pollution": 1.45},
-        {"id": "LOC-03", "name": "Cyber City Tech Corridor", "lat": 28.4950, "lon": 77.0895, "density": 4.1, "tier": "High", "base_pollution": 1.15},
-        {"id": "LOC-04", "name": "Diplomatic Chanakya Enclave", "lat": 28.5983, "lon": 77.1925, "density": 5.8, "tier": "High", "base_pollution": 0.85},
+        # High Density Reference Stations (Official CPCB/PPCB Urban & Industrial Reference Stations)
+        {"id": "LOC-01", "name": "Jalandhar Civil Lines (CPCB/PPCB Station)", "lat": 31.3260, "lon": 75.5762, "density": 5.4, "tier": "High", "base_pollution": 1.15},
+        {"id": "LOC-02", "name": "Jalandhar Focal Point Industrial Hub", "lat": 31.3680, "lon": 75.5950, "density": 4.8, "tier": "High", "base_pollution": 1.55},
+        {"id": "LOC-03", "name": "Jalandhar Cantt & Rama Mandi", "lat": 31.2950, "lon": 75.6250, "density": 4.1, "tier": "High", "base_pollution": 1.25},
+        {"id": "LOC-04", "name": "Kapurthala Town", "lat": 31.3723, "lon": 75.3821, "density": 3.8, "tier": "High", "base_pollution": 1.05},
 
-        # Medium Density Localities (Residential, Institutional, Commercial Transit)
-        {"id": "LOC-05", "name": "North Campus University Belt", "lat": 28.6900, "lon": 77.2100, "density": 2.6, "tier": "Medium", "base_pollution": 1.05},
-        {"id": "LOC-06", "name": "East Mayur Mixed Ward", "lat": 28.6080, "lon": 77.2980, "density": 2.2, "tier": "Medium", "base_pollution": 1.20},
-        {"id": "LOC-07", "name": "South Saket Metro Suburb", "lat": 28.5244, "lon": 77.2066, "density": 2.8, "tier": "Medium", "base_pollution": 0.95},
-        {"id": "LOC-08", "name": "West Janakpuri Residential Sector", "lat": 28.6219, "lon": 77.0878, "density": 1.8, "tier": "Medium", "base_pollution": 1.10},
+        # Medium Density Localities (University Campus, Semi-Urban Transit & Industrial Clusters)
+        {"id": "LOC-05", "name": "LPU Campus (Chaheru, Phagwara)", "lat": 31.2549, "lon": 75.7046, "density": 2.8, "tier": "Medium", "base_pollution": 1.10},
+        {"id": "LOC-06", "name": "Phagwara Town & Industrial Area", "lat": 31.2240, "lon": 75.7708, "density": 2.2, "tier": "Medium", "base_pollution": 1.35},
+        {"id": "LOC-07", "name": "Kartarpur Highway & Timber Cluster", "lat": 31.4410, "lon": 75.4980, "density": 1.9, "tier": "Medium", "base_pollution": 1.15},
+        {"id": "LOC-08", "name": "Adampur Rural & Airfield Surroundings", "lat": 31.4330, "lon": 75.7200, "density": 1.7, "tier": "Medium", "base_pollution": 0.85},
 
-        # Low Density Localities (Peri-urban, Riverbed settlements, Rural fringe, Brick kiln belt)
-        {"id": "LOC-09", "name": "Narela Peri-Urban Edge", "lat": 28.8527, "lon": 77.0934, "density": 0.7, "tier": "Low", "base_pollution": 1.35},
-        {"id": "LOC-10", "name": "Yamuna Khadar Riverbed Hamlet", "lat": 28.6710, "lon": 77.2650, "density": 0.4, "tier": "Low", "base_pollution": 1.10},
-        {"id": "LOC-11", "name": "Bawana Rural-Industrial Border", "lat": 28.7980, "lon": 77.0320, "density": 0.8, "tier": "Low", "base_pollution": 1.50},
-        {"id": "LOC-12", "name": "Najafgarh Western Agricultural Fringe", "lat": 28.6120, "lon": 76.9850, "density": 0.5, "tier": "Low", "base_pollution": 0.90},
+        # Low Density Localities (Residential Corridors, Agricultural & Peri-Urban Doaba Belts)
+        {"id": "LOC-09", "name": "Chaheru & Law Gate Residential Belt", "lat": 31.2485, "lon": 75.6980, "density": 0.8, "tier": "Low", "base_pollution": 1.20},
+        {"id": "LOC-10", "name": "Goraya Industrial & NH-44 Corridor", "lat": 31.1260, "lon": 75.7710, "density": 0.7, "tier": "Low", "base_pollution": 1.35},
+        {"id": "LOC-11", "name": "Nakodar Agricultural Belt", "lat": 31.1255, "lon": 75.4750, "density": 0.5, "tier": "Low", "base_pollution": 1.05},
+        {"id": "LOC-12", "name": "Phillaur & Sutlej River Belt", "lat": 31.0180, "lon": 75.7880, "density": 0.4, "tier": "Low", "base_pollution": 0.90},
     ]
 
     records = []

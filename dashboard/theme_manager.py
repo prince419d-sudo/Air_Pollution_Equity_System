@@ -1,7 +1,6 @@
 """
 theme_manager.py — Editorial Environmental Intelligence Design System
 Weather-Aware Air-Pollution Exposure Equity Analysis System
-SIH 2026 | Problem ID: SIH26082 | Student: Prince Kumar (Roll 10, Sec K3P25IL)
 """
 
 import streamlit as st
@@ -524,7 +523,7 @@ def render_sticky_top_navbar():
             <div class="brand-block">
                 <span class="brand-logo">🌐</span>
                 <div style="line-height:1.2;">
-                    <div class="brand-title">AirEquity<span class="brand-accent">AI</span> <span class="brand-badge">SIH26082</span></div>
+                    <div class="brand-title">AirEquity<span class="brand-accent">AI</span></div>
                     <div style="font-size:0.65rem; color:#64748B; font-weight:600; letter-spacing:0.04em;">ENVIRONMENTAL DECISION SUPPORT</div>
                 </div>
             </div>
@@ -541,16 +540,8 @@ def render_sticky_top_navbar():
                 <a href="#recommendations" class="nav-link">Recommendations</a>
                 <a href="#about" class="nav-link">About</a>
             </nav>
-            <div class="student-meta-badge">
-                <span class="sm-name">Prince Kumar</span>
-                <span class="sm-divider">·</span>
-                <span class="sm-item">Roll 10</span>
-                <span class="sm-divider">·</span>
-                <span class="sm-item">K3P25IL</span>
-                <span class="sm-divider">·</span>
-                <span class="sm-item">CSE276</span>
-                <span class="sm-divider">·</span>
-                <span class="sm-tag">SIH26082</span>
+            <div class="student-meta-badge" style="background:#ECFDF5; border:1px solid #A7F3D0; color:#064E3B; font-weight:700;">
+                <span class="pulse-dot"></span> System Live · Decision Support Platform
             </div>
         </div>
     </div>

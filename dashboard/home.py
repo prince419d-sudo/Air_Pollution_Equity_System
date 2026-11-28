@@ -126,7 +126,7 @@ def render_home():
             <div>
                 <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase;
                     letter-spacing:0.12em; color:#059669; margin-bottom:0.4rem;">
-                    SIH 2026 · Problem SIH26082 · Decision Support
+                    Environmental Intelligence · Decision Support Platform
                 </div>
                 <h1 style="margin:0; font-size:1.95rem !important; color:#172B4D; line-height:1.2;">
                     Weather-Aware Air-Quality<br><span style="color:#059669;">Equity Analysis System</span>

@@ -1,7 +1,6 @@
 """
 data_loader.py — Centralized Cached Data and Metrics Loader
 Weather-Aware Air-Pollution Exposure Equity Analysis System
-SIH 2026 | Problem ID: SIH26082 | Student: Prince Kumar (Roll 10, Sec K3P25IL)
 """
 
 import json
@@ -34,9 +33,9 @@ def load_all_data() -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, Any], Dict[st
     df["locality"] = df[loc_col].fillna("Unknown").astype(str)
     df["locality_name"] = df["locality"]
     
-    # Coordinate standardization
-    df["latitude"] = pd.to_numeric(df.get("latitude", 28.6139), errors="coerce").fillna(28.6139)
-    df["longitude"] = pd.to_numeric(df.get("longitude", 77.2090), errors="coerce").fillna(77.2090)
+    # Coordinate standardization (LPU & Doaba Punjab Region: 31.2549°N, 75.7046°E)
+    df["latitude"] = pd.to_numeric(df.get("latitude", 31.2549), errors="coerce").fillna(31.2549)
+    df["longitude"] = pd.to_numeric(df.get("longitude", 75.7046), errors="coerce").fillna(75.7046)
     
     # Density standardization
     density_col = next((c for c in ["monitoring_density_category", "density_category", "tier"] if c in df.columns), None)

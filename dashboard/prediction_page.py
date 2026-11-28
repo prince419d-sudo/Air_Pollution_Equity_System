@@ -24,25 +24,25 @@ from dashboard.theme_manager import (
 from src.prediction import AQIPredictionService
 
 DEFAULT_LOCALITIES = [
-    {"name": "Connaught Central Core", "lat": 28.6315, "lon": 77.2167, "density": "High", "density_val": 5.4},
-    {"name": "Okhla Industrial Phase-III", "lat": 28.5355, "lon": 77.2728, "density": "High", "density_val": 4.8},
-    {"name": "Cyber City Tech Corridor", "lat": 28.4950, "lon": 77.0895, "density": "High", "density_val": 4.1},
-    {"name": "Diplomatic Chanakya Enclave", "lat": 28.5983, "lon": 77.1925, "density": "High", "density_val": 5.8},
-    {"name": "North Campus University Belt", "lat": 28.6900, "lon": 77.2100, "density": "Medium", "density_val": 2.6},
-    {"name": "East Mayur Mixed Ward", "lat": 28.6080, "lon": 77.2980, "density": "Medium", "density_val": 2.2},
-    {"name": "South Saket Metro Suburb", "lat": 28.5244, "lon": 77.2066, "density": "Medium", "density_val": 2.8},
-    {"name": "West Janakpuri Residential Sector", "lat": 28.6219, "lon": 77.0878, "density": "Medium", "density_val": 1.8},
-    {"name": "Narela Peri-Urban Edge", "lat": 28.8527, "lon": 77.0934, "density": "Low", "density_val": 0.7},
-    {"name": "Yamuna Khadar Riverbed Hamlet", "lat": 28.6710, "lon": 77.2650, "density": "Low", "density_val": 0.4},
-    {"name": "Bawana Rural-Industrial Border", "lat": 28.7980, "lon": 77.0320, "density": "Low", "density_val": 0.8},
-    {"name": "Najafgarh Western Agricultural Fringe", "lat": 28.6120, "lon": 76.9850, "density": "Low", "density_val": 0.5},
+    {"name": "LPU Campus (Chaheru, Phagwara)", "lat": 31.2549, "lon": 75.7046, "density": "Medium", "density_val": 2.8},
+    {"name": "Chaheru & Law Gate Residential Belt", "lat": 31.2485, "lon": 75.6980, "density": "Low", "density_val": 0.8},
+    {"name": "Phagwara Town & Industrial Area", "lat": 31.2240, "lon": 75.7708, "density": "Medium", "density_val": 2.2},
+    {"name": "Jalandhar Civil Lines (CPCB/PPCB Station)", "lat": 31.3260, "lon": 75.5762, "density": "High", "density_val": 5.4},
+    {"name": "Jalandhar Focal Point Industrial Hub", "lat": 31.3680, "lon": 75.5950, "density": "High", "density_val": 4.8},
+    {"name": "Jalandhar Cantt & Rama Mandi", "lat": 31.2950, "lon": 75.6250, "density": "High", "density_val": 4.1},
+    {"name": "Goraya Industrial & NH-44 Corridor", "lat": 31.1260, "lon": 75.7710, "density": "Low", "density_val": 0.7},
+    {"name": "Phillaur & Sutlej River Belt", "lat": 31.0180, "lon": 75.7880, "density": "Low", "density_val": 0.4},
+    {"name": "Kapurthala Town", "lat": 31.3723, "lon": 75.3821, "density": "High", "density_val": 3.8},
+    {"name": "Nakodar Agricultural Belt", "lat": 31.1255, "lon": 75.4750, "density": "Low", "density_val": 0.5},
+    {"name": "Kartarpur Highway & Timber Cluster", "lat": 31.4410, "lon": 75.4980, "density": "Medium", "density_val": 1.9},
+    {"name": "Adampur Rural & Airfield Surroundings", "lat": 31.4330, "lon": 75.7200, "density": "Medium", "density_val": 1.7},
 ]
 
 
 def _get_locality_metadata():
     """
     Retrieves localities, coordinates, and monitoring density tiers dynamically
-    from the processed or raw dataset, with fallback to default urban configuration.
+    from the processed or raw dataset, with fallback to default LPU/Punjab urban configuration.
     """
     csv_path = BASE / "data/processed/cleaned_data.csv"
     if not csv_path.exists():
@@ -56,8 +56,8 @@ def _get_locality_metadata():
 
             if loc_col and tier_col:
                 loc_agg = df.groupby(loc_col).agg(
-                    lat=("latitude", "mean") if "latitude" in df.columns else (loc_col, lambda x: 28.63),
-                    lon=("longitude", "mean") if "longitude" in df.columns else (loc_col, lambda x: 77.21),
+                    lat=("latitude", "mean") if "latitude" in df.columns else (loc_col, lambda x: 31.2549),
+                    lon=("longitude", "mean") if "longitude" in df.columns else (loc_col, lambda x: 75.7046),
                     density=(tier_col, lambda x: x.mode()[0]),
                     density_val=("station_density_per_sqkm", "mean") if "station_density_per_sqkm" in df.columns else (tier_col, lambda x: 3.0),
                 ).reset_index()
@@ -122,9 +122,11 @@ def render_prediction():
             Step 1 — Location & Monitoring Density
         </div>""", unsafe_allow_html=True)
 
-        locality = st.selectbox("Select Locality", localities, key="pred_locality")
+        default_loc = "LPU Campus (Chaheru, Phagwara)"
+        default_idx = localities.index(default_loc) if default_loc in localities else 0
+        locality = st.selectbox("Select Locality", localities, index=default_idx, key="pred_locality")
         density = density_map.get(locality, "Medium")
-        lat, lon = coord_map.get(locality, (28.63, 77.21))
+        lat, lon = coord_map.get(locality, (31.2549, 75.7046))
         density_val = float(density_val_map.get(locality, 3.0))
 
         density_colors = {"High": "#16A34A", "Medium": "#F59E0B", "Low": "#EF4444"}

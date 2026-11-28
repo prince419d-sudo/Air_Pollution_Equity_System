@@ -135,9 +135,9 @@ class AQIPredictionService:
 if __name__ == "__main__":
     service = AQIPredictionService()
     sample_input = {
-        "locality_name": "Yamuna Khadar Riverbed Hamlet",
-        "monitoring_density_category": "Low",
-        "station_density_per_sqkm": 0.4,
+        "locality_name": "LPU Campus (Chaheru, Phagwara)",
+        "monitoring_density_category": "Medium",
+        "station_density_per_sqkm": 2.8,
         "temperature_c": 22.5,
         "relative_humidity_pct": 82.0,
         "wind_speed_mps": 1.2,

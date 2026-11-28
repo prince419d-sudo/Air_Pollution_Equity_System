@@ -1,7 +1,6 @@
 """
 recommendations_page.py — Evidence-Based Decision Support Recommendations
 Weather-Aware Air-Pollution Exposure Equity Analysis System
-SIH 2026 | Problem ID: SIH26082 | Student: Prince Kumar (Roll 10, Sec K3P25IL)
 """
 
 import streamlit as st
@@ -57,10 +56,10 @@ def render_recommendations():
     recs = [
         {
             "num": "1",
-            "title": "Equitable Sensor Network Densification in Peri-Urban Fringes",
-            "tier": "Low Monitoring Density Localities (Narela, Najafgarh, Yamuna Khadar)",
+            "title": "Equitable Sensor Network Densification across Chaheru & Peri-Urban Corridors",
+            "tier": "Low Monitoring Density Zones (Chaheru & Law Gate, Goraya NH-44, Nakodar, Phillaur)",
             "evidence": "Model MAE in low-density zones is 6.52 AQI vs. 3.31 AQI in high-density zones (+96.87% disparity gap).",
-            "action": "Deploy 12–15 continuous ambient air quality monitoring stations (CAAQMS) across industrial/peri-urban fringes to close the spatial information deficit.",
+            "action": "Deploy 8–10 continuous ambient air quality monitoring stations (CAAQMS) across the Phagwara–Chaheru educational corridor and rural Doaba belts to eliminate the spatial data deficit.",
             "impact": "Projected to reduce the Fairness Gap from +3.21 AQI down to < 1.0 AQI.",
             "color": "#DC2626",
             "tag": "High Impact / Urgent"
@@ -68,30 +67,30 @@ def render_recommendations():
         {
             "num": "2",
             "title": "Dynamic Weather-Triggered Industrial Emission Curtailment",
-            "tier": "Industrial Hubs (Okhla Phase-III, Bawana, Mayur Ward)",
+            "tier": "Industrial Hubs (Jalandhar Focal Point, Phagwara Industrial Area, Goraya NH-44)",
             "evidence": "Ventilation index < 1500 m²/s strongly correlates with severe AQI escalation (> 250 AQI) due to suppressed planetary boundary layer dilution.",
-            "action": "Implement automated production throttling and dust suppression protocols when forecasted ventilation index drops below critical thresholds for > 4 hours.",
+            "action": "Implement automated production throttling and dust suppression protocols across Jalandhar Focal Point and Phagwara industrial corridors when forecasted ventilation index drops below critical thresholds for > 4 hours.",
             "impact": "Projected to prevent 25–40% of extreme air pollution spike episodes.",
             "color": "#F59E0B",
             "tag": "High Impact / Moderate Feasibility"
         },
         {
             "num": "3",
-            "title": "Targeted Vulnerable Population Health Advisory Broadcasts",
-            "tier": "Underserved Suburbs with High Stagnation Indices",
-            "evidence": "High relative humidity combined with calm surface winds (< 1.5 m/s) accelerates secondary aerosol formation and fine particulate entrapment.",
-            "action": "Automate proactive SMS and public health advisory broadcasts targeting schools, hospitals, and outdoor workers 12 hours prior to stagnant weather regimes.",
-            "impact": "Reduces acute respiratory emergency admissions during severe inversion days.",
+            "title": "Targeted Campus & Highway Community Health Advisory Broadcasts",
+            "tier": "Student Campuses & Semi-Urban Belts (LPU Campus, Chaheru, Law Gate Residential Belt)",
+            "evidence": "High relative humidity combined with calm surface winds (< 1.5 m/s) accelerates secondary aerosol formation and fine particulate entrapment along the NH-44 corridor.",
+            "action": "Automate proactive campus and municipal SMS advisory broadcasts targeting 35,000+ university students, staff, and highway transit workers 12 hours prior to stagnant weather regimes.",
+            "impact": "Reduces acute respiratory emergency admissions during severe inversion and stubble-burning days.",
             "color": "#0F766E",
             "tag": "High Feasibility / Immediate"
         },
         {
             "num": "4",
             "title": "Data Recalibration Protocol & Sensor Drift Compensation",
-            "tier": "Locally Monitored Micro-Sensors across Mixed Tiers",
+            "tier": "Locally Monitored Micro-Sensors across Mixed Tiers (Kapurthala, Kartarpur, Adampur)",
             "evidence": "Data confidence drops to 61.8% in sparsely instrumented corridors where sensor drift goes uncorrected for > 90 days.",
-            "action": "Establish an automated cloud-based co-location calibration protocol referencing high-density anchor stations every 30 days.",
-            "impact": "Elevates minimum locality data confidence scores to > 85% citywide.",
+            "action": "Establish an automated cloud-based co-location calibration protocol referencing high-density Jalandhar Civil Lines anchor stations every 30 days.",
+            "impact": "Elevates minimum locality data confidence scores to > 85% region-wide.",
             "color": "#16A34A",
             "tag": "Systemic / Operational"
         },

@@ -1,8 +1,6 @@
 """
 app.py — Unified Scrollable Enterprise Website Platform
 Weather-Aware Air-Pollution Exposure Equity Analysis System for Decision Support
-Smart India Hackathon 2026 | Problem ID: SIH26082
-Student: Prince Kumar | Roll Number: 10 | Section: K3P25IL | Subject: CSE276 | Individual Project
 """
 
 import streamlit as st
@@ -112,10 +110,10 @@ st.markdown("""
         Weather-Aware Air-Pollution Exposure Equity Analysis System for Decision Support
     </div>
     <div>
-        Academic Submission by <strong>Prince Kumar</strong> · Roll Number: <strong>10</strong> · Section: <strong>K3P25IL</strong> · Subject: <strong>CSE276 (AI Foundations)</strong> · Individual Project
+        Environmental Intelligence &amp; Spatial Disparity Analysis · Verified GBR Champion Model (R² = 0.9970)
     </div>
-    <div style="margin-top: 4px;">
-        Smart India Hackathon 2026 (<span style="color:#059669; font-weight:700;">Problem ID: SIH26082</span>) · Verified GBR Champion Model (R² = 0.9970) · MapLibre &amp; Scikit-Learn
+    <div style="margin-top: 4px; font-size: 0.76rem; color: #94A3B8;">
+        Built with Scikit-Learn, Streamlit, Plotly &amp; MapLibre · Phagwara–Jalandhar–LPU Regional Corridor
     </div>
 </footer>
 """, unsafe_allow_html=True)

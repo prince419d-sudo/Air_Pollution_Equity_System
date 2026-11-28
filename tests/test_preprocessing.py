@@ -19,7 +19,7 @@ def sample_raw_dataframe():
     data = {
         "record_id": ["REC-001", "REC-002", "REC-002", "REC-003"],  # REC-002 is duplicate
         "locality_id": ["LOC-01", "LOC-01", "LOC-01", "LOC-02"],
-        "locality_name": ["Connaught Core", "Connaught Core", "Connaught Core", "Narela Fringe"],
+        "locality_name": ["Jalandhar Civil Lines", "Jalandhar Civil Lines", "Jalandhar Civil Lines", "LPU Campus"],
         "timestamp": ["2026-01-01 00:00:00", "2026-01-01 03:00:00", "2026-01-01 03:00:00", "2026-01-01 06:00:00"],
         "temperature_c": [25.0, 999.0, 999.0, np.nan],  # Outlier and NaN
         "relative_humidity_pct": [60.0, -15.0, -15.0, 85.0],  # Outlier below 0

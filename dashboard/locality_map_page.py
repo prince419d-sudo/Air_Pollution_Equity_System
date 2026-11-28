@@ -1,7 +1,6 @@
 """
 locality_map_page.py — Interactive Spatial Locality AQI Map
 Weather-Aware Air-Pollution Exposure Equity Analysis System
-SIH 2026 | Problem ID: SIH26082 | Student: Prince Kumar (Roll 10, Sec K3P25IL)
 """
 
 import streamlit as st
@@ -132,11 +131,11 @@ def render_locality_map():
             center_lat = float(filtered_loc["lat"].mean())
             center_lon = float(filtered_loc["lon"].mean())
         else:
-            center_lat, center_lon = 28.6139, 77.2090
+            center_lat, center_lon = 31.2549, 75.7046
 
         map_config = dict(
             style=map_style,
-            zoom=9.3,
+            zoom=10.5,
             center=dict(lat=center_lat, lon=center_lon),
         )
 

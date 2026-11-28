@@ -3,36 +3,36 @@
         "High": {
             "sample_size": 200,
             "percentage_of_test": 33.33,
-            "MAE": 3.3142,
-            "RMSE": 4.703,
-            "Mean_Prediction_Error_Bias": 0.3261,
-            "Median_Absolute_Error": 2.51,
-            "Std_Absolute_Error": 3.3367,
-            "Max_Absolute_Error": 27.39
+            "MAE": 2.8089,
+            "RMSE": 4.0259,
+            "Mean_Prediction_Error_Bias": 0.3747,
+            "Median_Absolute_Error": 1.945,
+            "Std_Absolute_Error": 2.884,
+            "Max_Absolute_Error": 21.11
         },
         "Medium": {
             "sample_size": 200,
             "percentage_of_test": 33.33,
-            "MAE": 4.6154,
-            "RMSE": 6.2678,
-            "Mean_Prediction_Error_Bias": -0.348,
-            "Median_Absolute_Error": 3.305,
-            "Std_Absolute_Error": 4.2406,
-            "Max_Absolute_Error": 21.71
+            "MAE": 4.8475,
+            "RMSE": 6.5055,
+            "Mean_Prediction_Error_Bias": -0.1341,
+            "Median_Absolute_Error": 4.0,
+            "Std_Absolute_Error": 4.3386,
+            "Max_Absolute_Error": 22.38
         },
         "Low": {
             "sample_size": 200,
             "percentage_of_test": 33.33,
-            "MAE": 6.5246,
-            "RMSE": 8.831,
-            "Mean_Prediction_Error_Bias": 0.6477,
-            "Median_Absolute_Error": 5.52,
-            "Std_Absolute_Error": 5.9512,
-            "Max_Absolute_Error": 27.57
+            "MAE": 6.8017,
+            "RMSE": 9.0557,
+            "Mean_Prediction_Error_Bias": 0.6687,
+            "Median_Absolute_Error": 5.6,
+            "Std_Absolute_Error": 5.9786,
+            "Max_Absolute_Error": 29.06
         }
     },
-    "fairness_gap": 3.2104,
-    "relative_disparity_percent": 96.87,
-    "interpretation": "Statistically observable predictive disparity detected. The Low-Monitoring group experiences a higher average absolute error of +3.21 AQI points (96.87% higher error than High-Monitoring localities). This confirms Objective 2 hypothesis: localities with sparser monitoring infrastructure suffer from degraded model precision, demonstrating an environmental equity gap.",
+    "fairness_gap": 3.9928,
+    "relative_disparity_percent": 142.15,
+    "interpretation": "Statistically observable predictive disparity detected. The Low-Monitoring group experiences a higher average absolute error of +3.99 AQI points (142.15% higher error than High-Monitoring localities). This confirms Objective 2 hypothesis: localities with sparser monitoring infrastructure suffer from degraded model precision, demonstrating an environmental equity gap.",
     "academic_disclosure": "These empirical measurements evaluate algorithmic accuracy disparities. In real-world deployments, sparse monitoring exacerbates exposure misclassification in vulnerable communities. Infrastructure investments should prioritize low-density monitoring zones."
 }

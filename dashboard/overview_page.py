@@ -1,7 +1,6 @@
 """
 overview_page.py — Executive Overview & System KPIs
 Weather-Aware Air-Pollution Exposure Equity Analysis System
-SIH 2026 | Problem ID: SIH26082 | Student: Prince Kumar (Roll 10, Sec K3P25IL, CSE276)
 """
 
 import streamlit as st
@@ -39,7 +38,7 @@ def render_overview():
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.2rem; position:relative; z-index:1;">
             <div>
                 <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#059669; margin-bottom:0.35rem;">
-                    SIH 2026 · Problem ID SIH26082 · CSE276 Individual Project
+                    Environmental Intelligence Platform · Real-Time Decision Support
                 </div>
                 <h1 style="margin:0; font-size:1.85rem !important; color:#0F172A; line-height:1.25;">
                     Weather-Aware Air-Pollution Exposure<br><span style="color:#059669;">Equity Analysis System</span>
@@ -47,15 +46,6 @@ def render_overview():
                 <p style="margin:0.6rem 0 0; font-size:0.9rem; color:#475569; max-width:560px; line-height:1.55;">
                     An environmental analytics and decision-support platform designed to predict localized AQI and explicitly evaluate spatial exposure disparities across monitoring-density tiers.
                 </p>
-                <div style="margin-top:0.7rem; font-size:0.75rem; color:#0F172A; font-weight:600; display:flex; gap:12px; flex-wrap:wrap;">
-                    <span>👤 <strong>Prince Kumar</strong></span>
-                    <span>·</span>
-                    <span>Roll No: <strong>10</strong></span>
-                    <span>·</span>
-                    <span>Section: <strong>K3P25IL</strong></span>
-                    <span>·</span>
-                    <span>Course: <strong>CSE276</strong></span>
-                </div>
             </div>
             <div style="display:flex; gap:0.9rem; flex-wrap:wrap;">
                 <div style="text-align:center; padding:0.85rem 1.35rem; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:10px; box-shadow:0 1px 2px rgba(20,83,45,0.04);">

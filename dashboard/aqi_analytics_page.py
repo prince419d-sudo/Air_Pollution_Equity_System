@@ -1,7 +1,6 @@
 """
 aqi_analytics_page.py — Localized AQI & Multi-Pollutant Analytics
 Weather-Aware Air-Pollution Exposure Equity Analysis System
-SIH 2026 | Problem ID: SIH26082 | Student: Prince Kumar (Roll 10, Sec K3P25IL)
 """
 
 import streamlit as st

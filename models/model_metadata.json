@@ -1,6 +1,6 @@
 {
     "model_name": "Gradient Boosting Regressor",
-    "selected_timestamp": "2026-11-24 15:43:09",
+    "selected_timestamp": "2026-11-28 11:38:04",
     "random_seed": 42,
     "num_training_samples": 2400,
     "num_test_samples": 600,
@@ -48,8 +48,8 @@
         "monitoring_density_category_Medium"
     ],
     "best_metrics": {
-        "MAE": 4.8181,
-        "RMSE": 6.8164,
-        "R2": 0.997
+        "MAE": 4.8194,
+        "RMSE": 6.8443,
+        "R2": 0.9969
     }
 }

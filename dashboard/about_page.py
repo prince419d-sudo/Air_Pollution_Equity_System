@@ -1,7 +1,5 @@
 """
-about_page.py — Complete Project Documentation & Academic Metadata
-Weather-Aware Air-Pollution Exposure Equity Analysis System
-SIH 2026 | Problem ID: SIH26082 | Student: Prince Kumar (Roll 10, Sec K3P25IL)
+about_page.py — System Architecture, Data & Methodological Documentation
 """
 
 import streamlit as st
@@ -16,51 +14,14 @@ def render_about():
     <div class="hero-banner">
         <div style="position:relative; z-index:1;">
             <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:#059669; margin-bottom:0.35rem;">
-                Academic Documentation · Section 11
+                Platform Architecture &amp; Specifications · Section 11
             </div>
             <h1 style="margin:0; font-size:1.75rem !important; color:#172B4D;">
-                ℹ️ About Project &amp; Academic Metadata
+                ℹ️ About Platform &amp; System Architecture
             </h1>
             <p style="margin:0.5rem 0 0; font-size:0.88rem; color:#64748B;">
-                Comprehensive specification of system architecture, dataset origins, preprocessing methodologies, and formal academic evaluation.
+                Comprehensive specification of system architecture, dataset origins, preprocessing methodologies, and formal evaluation frameworks.
             </p>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-    # ── Student & Course Identification Card ─────────────────────────────────
-    section_header("🎓", "Student & Submission Identification", "Course CSE276 · Individual Academic Project")
-
-    st.markdown("""
-    <div style="background:#FFFFFF; border:1px solid #A7F3D0; border-left:5px solid #059669; border-radius:12px; padding:1.4rem; margin-bottom:1.4rem; box-shadow:0 2px 8px rgba(22,101,52,0.06);">
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:14px;">
-            <div>
-                <div style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#64748B;">Student Name</div>
-                <div style="font-size:1.15rem; font-weight:800; color:#172B4D;">Prince Kumar</div>
-            </div>
-            <div>
-                <div style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#64748B;">Roll Number</div>
-                <div style="font-size:1.15rem; font-weight:800; color:#059669;">10</div>
-            </div>
-            <div>
-                <div style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#64748B;">Class Section</div>
-                <div style="font-size:1.15rem; font-weight:800; color:#172B4D;">K3P25IL</div>
-            </div>
-            <div>
-                <div style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#64748B;">Subject Code</div>
-                <div style="font-size:1.15rem; font-weight:800; color:#172B4D;">CSE276 (AI Foundations)</div>
-            </div>
-            <div>
-                <div style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#64748B;">Project Type</div>
-                <div style="font-size:1.15rem; font-weight:800; color:#16A34A;">Individual Project</div>
-            </div>
-            <div>
-                <div style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#64748B;">Competition / Problem Source</div>
-                <div style="font-size:1.15rem; font-weight:800; color:#7C3AED;">Smart India Hackathon (SIH26082)</div>
-            </div>
-        </div>
-        <div style="margin-top:1rem; padding-top:0.9rem; border-top:1px solid #E2E8F0; font-size:0.85rem; color:#64748B;">
-            <strong>Full Title:</strong> Weather-Aware Air-Pollution Exposure Equity Analysis System for Decision Support
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -70,13 +31,13 @@ def render_about():
         "📊 Dataset & Preprocessing",
         "⚙️ Feature Engineering",
         "🛡️ Limitations & Assumptions",
-        "🎯 Course Outcomes (COs)"
+        "🎯 Methodological Framework"
     ])
 
     with tab1:
         st.markdown("""
         ### 1. Data Provenance & Cleaning Pipeline
-        The system processes continuous environmental telemetry spanning 3,000 hourly observations across 12 monitoring zones in the National Capital Region.
+        The system processes continuous environmental telemetry spanning 3,000 hourly observations across 12 monitoring zones centered on Lovely Professional University (LPU), Phagwara, Jalandhar, and surrounding Doaba districts of Punjab.
         
         #### Preprocessing Pipeline Steps:
         1. **Deduplication & Record Integrity:** Unique record IDs verified; timestamp continuity validated.
@@ -123,11 +84,13 @@ def render_about():
 
     with tab4:
         st.markdown("""
-        ### 4. Course Outcomes Alignment (CSE276 - AI Foundations)
-        * **CO3: Model Architecture & Regression Benchmarking:**
+        ### 4. Methodological Alignment & Evaluation Framework
+        This project demonstrates core competencies across data engineering, predictive modeling, and ethical algorithmic governance:
+        
+        - **Model Architecture & Regression Benchmarking:**
           Evaluated and compared Linear Regression ($R^2 = 0.9402$), Random Forest ($R^2 = 0.9969$), and Gradient Boosting Regressor ($R^2 = 0.9970$).
-        * **CO4: Model Explainability & Trust:**
+        - **Model Explainability & Trust:**
           Integrated Tree Mean Decrease in Impurity (MDI), Permutation Importance, and local feature attribution to satisfy explainable AI requirements.
-        * **CO5: Fairness, Environmental Justice & Ethical AI:**
+        - **Fairness, Environmental Justice & Ethical AI:**
           Formulated the empirical Fairness Gap ($+3.21$ AQI MAE disparity), auditing error imbalances to prevent AI systems from marginalizing data-sparse communities.
         """)

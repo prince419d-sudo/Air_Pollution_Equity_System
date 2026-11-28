@@ -23,7 +23,7 @@ def render_methodology():
         <div style="position:relative;z-index:1;">
             <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;
                 color:#059669;font-weight:700;margin-bottom:0.4rem;">
-                Academic Documentation · SIH26082 · Methodology
+                Academic Documentation · Environmental Equity Methodology
             </div>
             <h1 style="margin:0;font-size:1.75rem !important;color:#172B4D;">
                 📚 Methodology &amp; Objectives
@@ -42,7 +42,7 @@ def render_methodology():
 
     # ── TAB 1: Objectives ─────────────────────────────────────────────
     with tab1:
-        section_header("🎯", "Project Objectives", "SIH 2026 · Problem SIH26082")
+        section_header("🎯", "Project Objectives", "Environmental Equity & Decision Support")
 
         objectives = [
             ("1", "🔮", "AQI Prediction",

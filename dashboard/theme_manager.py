@@ -19,6 +19,8 @@ import plotly.express as px
 #  Borders:        #E2E8F0
 #  Success:        #16A34A
 #  Warning:        #F59E0B
+#  Danger:         #DC2626
+#  Accent:         #7C3AED
 # ─────────────────────────────────────────────────────────────────────────────
 LIGHT_TOKENS = {
     "--bg-base":         "#F4F7FB",
@@ -35,7 +37,7 @@ LIGHT_TOKENS = {
     "--accent-purple":   "#7C3AED",
     "--accent-green":    "#16A34A",
     "--accent-orange":   "#F59E0B",
-    "--accent-red":      "#EF4444",
+    "--accent-red":      "#DC2626",
     "--gradient-hero":   "linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 60%, #EFF6FF 100%)",
     "--gradient-card":   "#FFFFFF",
     "--gradient-accent": "linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)",

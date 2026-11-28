@@ -28,7 +28,7 @@ def render_exposure_equity():
     st.markdown(f"""
     <div class="hero-banner">
         <div style="position:relative; z-index:1;">
-            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:#2563EB; margin-bottom:0.35rem;">
+            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:#166534; margin-bottom:0.35rem;">
                 Environmental Justice Analysis · Section 5
             </div>
             <h1 style="margin:0; font-size:1.75rem !important; color:#172B4D;">
@@ -80,7 +80,7 @@ def render_exposure_equity():
         st.markdown(f"""
         <div class="stat-card">
             <div class="sc-label">Exposure Gap</div>
-            <div class="sc-val" style="color:#2563EB;">+{low_aqi - high_aqi:.1f}</div>
+            <div class="sc-val" style="color:#0F766E;">+{low_aqi - high_aqi:.1f}</div>
             <div class="sc-delta">Excess AQI burden (pts)</div>
         </div>
         """, unsafe_allow_html=True)
@@ -109,9 +109,9 @@ def render_exposure_equity():
         fig_lorenz.add_trace(go.Scatter(
             x=cum_pop, y=cum_aqi,
             mode="lines",
-            line=dict(color="#2563EB", width=2.5),
+            line=dict(color="#166534", width=2.5),
             fill="tonexty",
-            fillcolor="rgba(37,99,235,0.08)",
+            fillcolor="rgba(22,101,52,0.08)",
             name=f"Observed Exposure (Gini: {gini:.3f})",
         ))
         apply_plotly_theme(fig_lorenz, theme)
@@ -133,7 +133,7 @@ def render_exposure_equity():
             name="Mean AQI",
             x=tier_stats["monitoring_density_category"],
             y=tier_stats["aqi"],
-            marker_color="#2563EB",
+            marker_color="#166534",
             text=tier_stats["aqi"].round(1),
             textposition="outside",
         ))
@@ -141,7 +141,7 @@ def render_exposure_equity():
             name="PM2.5 (μg/m³)",
             x=tier_stats["monitoring_density_category"],
             y=tier_stats["pm2_5_ugm3"],
-            marker_color="#60A5FA",
+            marker_color="#0F766E",
             text=tier_stats["pm2_5_ugm3"].round(1),
             textposition="outside",
         ))

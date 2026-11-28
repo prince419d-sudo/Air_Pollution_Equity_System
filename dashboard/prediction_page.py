@@ -97,7 +97,7 @@ def render_prediction():
     <div class="hero-banner" style="padding:1.8rem 2rem; margin-bottom:1rem;">
         <div style="position:relative;z-index:1;">
             <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;
-                color:#2563EB;font-weight:700;margin-bottom:0.4rem;">
+                color:#166534;font-weight:700;margin-bottom:0.4rem;">
                 AI Prediction Engine · GBR Champion
             </div>
             <h1 style="margin:0;font-size:1.75rem !important;color:#172B4D;">
@@ -118,7 +118,7 @@ def render_prediction():
         # ── STEP 1: Location ─────────────────────────────────────────
         st.markdown(f"""
         <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;
-            font-weight:700;color:#2563EB;margin-bottom:0.4rem;">
+            font-weight:700;color:#166534;margin-bottom:0.4rem;">
             Step 1 — Location & Monitoring Density
         </div>""", unsafe_allow_html=True)
 
@@ -142,7 +142,7 @@ def render_prediction():
         # ── STEP 2: Weather ──────────────────────────────────────────
         st.markdown(f"""
         <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;
-            font-weight:700;color:#2563EB;margin-bottom:0.4rem;margin-top:0.8rem;">
+            font-weight:700;color:#166534;margin-bottom:0.4rem;margin-top:0.8rem;">
             Step 2 — Meteorological Parameters
         </div>""", unsafe_allow_html=True)
 
@@ -167,7 +167,7 @@ def render_prediction():
             <div>
                 <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;
                     color:{t['--text-muted']};font-weight:600;">Ventilation Index</div>
-                <div style="font-size:1.15rem;font-weight:800;color:#0EA5E9;">
+                <div style="font-size:1.15rem;font-weight:800;color:#0F766E;">
                     {vent_idx:.2f}
                 </div>
             </div>
@@ -191,7 +191,7 @@ def render_prediction():
         # ── STEP 3: Pollutants ───────────────────────────────────────
         st.markdown(f"""
         <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;
-            font-weight:700;color:{t['--accent-blue']};margin-bottom:0.4rem;margin-top:0.8rem;">
+            font-weight:700;color:{t['--primary']};margin-bottom:0.4rem;margin-top:0.8rem;">
             Step 3 — Pollutant Telemetry
         </div>""", unsafe_allow_html=True)
 
@@ -349,7 +349,7 @@ def render_prediction():
                     <div style="flex:1;">
                         <div style="display:flex;justify-content:space-between;align-items:center;">
                             <span style="font-weight:700;font-size:0.83rem;color:{t['--text-primary']};">{feat_name}</span>
-                            <span class="metric-pill pill-blue">{feat_imp}</span>
+                            <span class="metric-pill pill-green">{feat_imp}</span>
                         </div>
                         <div style="font-size:0.76rem;color:{t['--text-muted']};margin-top:2px;">{feat_exp}</div>
                     </div>

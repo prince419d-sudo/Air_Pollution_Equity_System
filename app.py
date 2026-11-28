@@ -40,34 +40,34 @@ tok = get_tokens(theme)
 text_primary   = tok["--text-primary"]
 text_secondary = tok["--text-secondary"]
 text_muted     = tok["--text-muted"]
-accent_blue    = tok["--accent-blue"]
+accent_emerald = tok["--accent-emerald"]
 
 # ── Sidebar Navigation ──────────────────────────────────────────────────────
 with st.sidebar:
     # Application Logo Card
-    st.markdown(f"""
+    st.markdown("""
     <div style="
-        background: linear-gradient(135deg, {accent_blue}, #3B82F6);
-        border-radius: 14px; padding: 1.1rem 1.25rem; margin-bottom: 0.85rem;
-        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+        background: linear-gradient(135deg, #14532D, #166534);
+        border-radius: 12px; padding: 1.1rem 1.2rem; margin-bottom: 0.85rem;
+        box-shadow: 0 2px 6px rgba(20, 83, 45, 0.15);
     ">
-        <div style="font-size:1.35rem; font-weight:800; color:#FFFFFF; letter-spacing:-0.02em;">
+        <div style="font-size:1.3rem; font-weight:800; color:#FFFFFF; letter-spacing:-0.02em;">
             🌐 AirEquity <span style="font-weight:400; opacity:0.9;">AI</span>
         </div>
         <div style="font-size:0.68rem; color:rgba(255,255,255,0.85); margin-top:2px; letter-spacing:0.06em; text-transform:uppercase; font-weight:600;">
-            SIH26082 &nbsp;·&nbsp; Decision Support
+            SIH26082 &nbsp;·&nbsp; Environmental Decision Support
         </div>
     </div>
     """, unsafe_allow_html=True)
 
     # Student & Course Attribution Badge
     st.markdown("""
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:0.65rem 0.85rem; margin-bottom:0.85rem; font-size:0.73rem; box-shadow:0 1px 2px rgba(23,43,77,0.03);">
-        <div style="font-weight:800; color:#172B4D; font-size:0.8rem;">Prince Kumar</div>
-        <div style="color:#64748B; font-size:0.68rem; margin-top:2px;">
+    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:0.65rem 0.85rem; margin-bottom:0.85rem; font-size:0.73rem; box-shadow:0 1px 2px rgba(15,23,42,0.02);">
+        <div style="font-weight:800; color:#0F172A; font-size:0.82rem;">Prince Kumar</div>
+        <div style="color:#475569; font-size:0.69rem; margin-top:2px;">
             Roll: <strong>10</strong> &nbsp;·&nbsp; Sec: <strong>K3P25IL</strong>
         </div>
-        <div style="color:#64748B; font-size:0.68rem;">
+        <div style="color:#475569; font-size:0.69rem;">
             Subject: <strong>CSE276</strong> &nbsp;·&nbsp; Individual Project
         </div>
     </div>
@@ -76,9 +76,9 @@ with st.sidebar:
     # System Status Indicator
     st.markdown("""
     <div style="
-        background: #F0FDF4; border: 1px solid #BBF7D0;
-        border-radius: 9px; padding: 0.45rem 0.85rem; margin-bottom: 1.1rem;
-        font-size: 0.73rem; color: #16A34A; font-weight: 700;
+        background: #ECFDF5; border: 1px solid #A7F3D0;
+        border-radius: 8px; padding: 0.45rem 0.85rem; margin-bottom: 1.1rem;
+        font-size: 0.73rem; color: #14532D; font-weight: 700;
         display: flex; gap: 8px; align-items: center;
     ">
         <span class="pulse-dot"></span>
@@ -101,9 +101,9 @@ with st.sidebar:
         ("ℹ️ About Project",             "11. Academic Metadata"),
     ]
 
-    st.markdown(f"""
-    <div style="font-size:0.68rem; font-weight:700; text-transform:uppercase;
-        letter-spacing:0.09em; color:{text_muted}; margin-bottom:0.45rem; padding-left:4px;">
+    st.markdown("""
+    <div style="font-size:0.66rem; font-weight:700; text-transform:uppercase;
+        letter-spacing:0.07em; color:#64748B; margin-bottom:0.45rem; padding-left:4px;">
         11 Platform Modules
     </div>""", unsafe_allow_html=True)
 
@@ -117,18 +117,18 @@ with st.sidebar:
     st.markdown("<hr style='border-color:#E2E8F0; margin:1rem 0;'>", unsafe_allow_html=True)
 
     # Footer Metadata Card
-    st.markdown(f"""
+    st.markdown("""
     <div style="
         background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px;
-        padding: 0.8rem; font-size: 0.71rem; color: {text_secondary}; line-height: 1.6;
+        padding: 0.8rem; font-size: 0.71rem; color: #475569; line-height: 1.6;
     ">
-        <div style="font-weight:700; color:{text_primary}; margin-bottom:2px;">
+        <div style="font-weight:700; color:#0F172A; margin-bottom:2px;">
             SIH 2026 · Problem SIH26082
         </div>
         Author: <strong>Prince Kumar (Roll 10)</strong><br>
         Class: <strong>K3P25IL</strong> · Subject: <strong>CSE276</strong><br>
-        <span style="color:#16A34A; font-weight:700;">Champion GBR</span> · R² = 0.9970<br>
-        Fairness Gap: <span style="color:#DC2626; font-weight:700;">+3.21 AQI</span>
+        <span style="color:#15803D; font-weight:700;">Champion GBR</span> · R² = 0.9970<br>
+        Fairness Gap: <span style="color:#B91C1C; font-weight:700;">+3.21 AQI</span>
     </div>
     """, unsafe_allow_html=True)
 

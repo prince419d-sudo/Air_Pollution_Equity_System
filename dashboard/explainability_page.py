@@ -69,7 +69,7 @@ def render_explainability():
     <div class="hero-banner" style="padding:1.8rem 2rem;margin-bottom:1rem;">
         <div style="position:relative;z-index:1;">
             <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;
-                color:#2563EB;font-weight:700;margin-bottom:0.4rem;">
+                color:#166534;font-weight:700;margin-bottom:0.4rem;">
                 Model Explainability · Explainable AI (XAI)
             </div>
             <h1 style="margin:0;font-size:1.75rem !important;color:#172B4D;">
@@ -105,7 +105,7 @@ def render_explainability():
         # Color scale by importance
         norm_vals = fi_df["Importance"] / fi_df["Importance"].max()
         bar_colors = [
-            f"rgba(59,130,246,{0.4 + 0.6 * v:.2f})" for v in norm_vals
+            f"rgba(22,101,52,{0.4 + 0.6 * v:.2f})" for v in norm_vals
         ]
 
         fig_fi = go.Figure(go.Bar(
@@ -113,7 +113,7 @@ def render_explainability():
             y=fi_df["Feature"],
             orientation="h",
             marker_color=bar_colors,
-            marker_line_color="#3b82f6",
+            marker_line_color="#166534",
             marker_line_width=1,
             text=[f"{v:.2f}%" for v in fi_df["Importance"]],
             textposition="outside",
@@ -142,7 +142,7 @@ def render_explainability():
                         <span style="font-weight:700;font-size:0.85rem;
                             color:{t['--text-primary']};">{name}</span>
                         <span style="font-size:0.78rem;font-weight:700;
-                            color:{t['--accent-blue']};">{imp:.2f}%</span>
+                            color:{t['--accent-emerald']};">{imp:.2f}%</span>
                     </div>
                     <div style="font-size:0.76rem;color:{t['--text-secondary']};
                         margin:3px 0 5px;">{desc}</div>
@@ -200,8 +200,8 @@ def render_explainability():
         fig_sens = go.Figure()
         fig_sens.add_trace(go.Scatter(
             x=x_vals, y=y_vals, mode="lines",
-            line=dict(color="#3b82f6", width=2.5),
-            fill="tozeroy", fillcolor="rgba(59,130,246,0.1)",
+            line=dict(color="#166534", width=2.5),
+            fill="tozeroy", fillcolor="rgba(22,101,52,0.1)",
             name="AQI Response",
         ))
         apply_plotly_theme(fig_sens, theme)

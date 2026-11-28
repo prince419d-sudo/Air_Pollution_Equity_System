@@ -15,7 +15,7 @@ def render_about():
     st.markdown(f"""
     <div class="hero-banner">
         <div style="position:relative; z-index:1;">
-            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:#2563EB; margin-bottom:0.35rem;">
+            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:#166534; margin-bottom:0.35rem;">
                 Academic Documentation · Section 11
             </div>
             <h1 style="margin:0; font-size:1.75rem !important; color:#172B4D;">
@@ -32,7 +32,7 @@ def render_about():
     section_header("🎓", "Student & Submission Identification", "Course CSE276 · Individual Academic Project")
 
     st.markdown("""
-    <div style="background:#FFFFFF; border:1px solid #BFDBFE; border-left:5px solid #2563EB; border-radius:12px; padding:1.4rem; margin-bottom:1.4rem; box-shadow:0 2px 8px rgba(37,99,235,0.06);">
+    <div style="background:#FFFFFF; border:1px solid #A7F3D0; border-left:5px solid #166534; border-radius:12px; padding:1.4rem; margin-bottom:1.4rem; box-shadow:0 2px 8px rgba(22,101,52,0.06);">
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:14px;">
             <div>
                 <div style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#64748B;">Student Name</div>
@@ -40,7 +40,7 @@ def render_about():
             </div>
             <div>
                 <div style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#64748B;">Roll Number</div>
-                <div style="font-size:1.15rem; font-weight:800; color:#2563EB;">10</div>
+                <div style="font-size:1.15rem; font-weight:800; color:#166534;">10</div>
             </div>
             <div>
                 <div style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#64748B;">Class Section</div>

@@ -28,7 +28,7 @@ def render_aqi_analytics():
     st.markdown(f"""
     <div class="hero-banner">
         <div style="position:relative; z-index:1;">
-            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:#2563EB; margin-bottom:0.35rem;">
+            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:#166534; margin-bottom:0.35rem;">
                 Environmental Analytics Module · Section 2
             </div>
             <h1 style="margin:0; font-size:1.75rem !important; color:#172B4D;">
@@ -68,12 +68,12 @@ def render_aqi_analytics():
     # ── KPI Row ──────────────────────────────────────────────────────────────
     section_header("📈", "Criteria Pollutant Summary", "Observed means and maximums across filtered zones")
     pollutants = [
-        ("PM2.5 (μg/m³)", "pm2_5_ugm3", 60.0, "#2563EB"),
-        ("PM10 (μg/m³)", "pm10_ugm3", 100.0, "#60A5FA"),
+        ("PM2.5 (μg/m³)", "pm2_5_ugm3", 60.0, "#166534"),
+        ("PM10 (μg/m³)", "pm10_ugm3", 100.0, "#0F766E"),
         ("NO₂ (μg/m³)", "no2_ugm3", 80.0, "#F59E0B"),
         ("SO₂ (μg/m³)", "so2_ugm3", 80.0, "#7C3AED"),
         ("CO (mg/m³)", "co_mgm3", 4.0, "#16A34A"),
-        ("O₃ (μg/m³)", "o3_ugm3", 100.0, "#0EA5E9"),
+        ("O₃ (μg/m³)", "o3_ugm3", 100.0, "#15803D"),
     ]
 
     p_cols = st.columns(6)
@@ -162,7 +162,7 @@ def render_aqi_analytics():
         corr_matrix,
         text_auto=True,
         aspect="auto",
-        color_continuous_scale="Blues",
+        color_continuous_scale="Greens",
         title="Multi-Feature Pearson Correlation Heatmap",
     )
     apply_plotly_theme(fig_corr, theme)

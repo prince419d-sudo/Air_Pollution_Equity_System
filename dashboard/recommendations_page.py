@@ -26,7 +26,7 @@ def render_recommendations():
     st.markdown(f"""
     <div class="hero-banner">
         <div style="position:relative; z-index:1;">
-            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:#2563EB; margin-bottom:0.35rem;">
+            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:#166534; margin-bottom:0.35rem;">
                 Policy &amp; Decision Support · Section 10
             </div>
             <h1 style="margin:0; font-size:1.75rem !important; color:#172B4D;">
@@ -82,7 +82,7 @@ def render_recommendations():
             "evidence": "High relative humidity combined with calm surface winds (< 1.5 m/s) accelerates secondary aerosol formation and fine particulate entrapment.",
             "action": "Automate proactive SMS and public health advisory broadcasts targeting schools, hospitals, and outdoor workers 12 hours prior to stagnant weather regimes.",
             "impact": "Reduces acute respiratory emergency admissions during severe inversion days.",
-            "color": "#2563EB",
+            "color": "#0F766E",
             "tag": "High Feasibility / Immediate"
         },
         {
@@ -142,7 +142,7 @@ def render_recommendations():
         textposition="top center",
         marker=dict(
             size=[24, 22, 20, 18],
-            color=["#DC2626", "#F59E0B", "#2563EB", "#16A34A"],
+            color=["#DC2626", "#F59E0B", "#0F766E", "#16A34A"],
             opacity=0.9
         ),
         hovertemplate="<b>%{text}</b><br>Feasibility Score: %{x}%<br>Equity Impact Score: %{y}%<extra></extra>"

@@ -22,7 +22,7 @@ def render_methodology():
     <div class="hero-banner" style="padding:1.8rem 2rem;margin-bottom:1rem;">
         <div style="position:relative;z-index:1;">
             <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;
-                color:#2563EB;font-weight:700;margin-bottom:0.4rem;">
+                color:#166534;font-weight:700;margin-bottom:0.4rem;">
                 Academic Documentation · SIH26082 · Methodology
             </div>
             <h1 style="margin:0;font-size:1.75rem !important;color:#172B4D;">
@@ -52,7 +52,7 @@ def render_methodology():
               "Train and compare Linear Regression, Random Forest, GBR",
               "Evaluate using MAE, RMSE, R² on a held-out test set",
               "Locality-based spatial validation for generalization testing"],
-             "#3b82f6"),
+             "#166534"),
             ("2", "⚖️", "Fairness Evaluation",
              "Explicitly test whether prediction error is systematically higher in "
              "lower-monitoring-density localities.",
@@ -183,7 +183,7 @@ def render_methodology():
             st.markdown(f"""
             <div class="info-card">
                 <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;
-                    color:{t['--accent-blue']};font-weight:700;margin-bottom:6px;">
+                    color:{t['--accent-emerald']};font-weight:700;margin-bottom:6px;">
                     {ico} {title}
                 </div>
                 {block}
@@ -218,7 +218,7 @@ def render_methodology():
             ("#10b981", "✅", "Transparency Measure",
              "The dashboard displays a per-locality Data Confidence Indicator alongside AQI. "
              "Low-density localities show lower confidence scores, making the uncertainty visible."),
-            ("#3b82f6", "💡", "Policy Pathway",
+            ("#166534", "💡", "Policy Pathway",
              "Deploying 5–10 additional sensors in Low-density localities can reduce the fairness "
              "gap by an estimated 60–70% based on the simulator projection."),
         ]
@@ -269,7 +269,7 @@ def render_methodology():
              "generated demonstration dataset. It is clearly labelled as synthetic throughout the "
              "project. Results are directionally illustrative but should NOT be used for real "
              "environmental policy decisions without field-validated measurements."),
-            ("🏛️", "#3b82f6", "No Real-Time Data",
+            ("🏛️", "#0F766E", "No Real-Time Data",
              "This system does not connect to live air-quality APIs. All data is static and "
              "pre-loaded. A production deployment would integrate with CPCB / OpenAQ APIs."),
             ("🤖", "#8b5cf6", "AI Limitations",
@@ -313,7 +313,7 @@ def render_methodology():
             <div style="background:{t['--bg-elevated']};border:1px solid {t['--border']};
                 border-radius:12px;padding:0.9rem 1.1rem;margin-bottom:0.6rem;
                 display:flex;gap:14px;align-items:flex-start;">
-                <div style="background:linear-gradient(135deg,#3b82f6,#06b6d4);
+                <div style="background:linear-gradient(135deg,#166534,#0F766E);
                     border-radius:8px;padding:0.3rem 0.7rem;font-size:0.75rem;
                     font-weight:800;color:#fff;white-space:nowrap;flex-shrink:0;">{co_id}</div>
                 <div>

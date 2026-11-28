@@ -77,9 +77,9 @@ def render_performance():
 
     mc1, mc2, mc3 = st.columns(3)
     model_cards = [
-        (mc1, "Linear Regression",   "📉", t["--text-muted"],  lr_mae,  lr_rmse,  lr_r2,  "Baseline",  False),
-        (mc2, "Random Forest",       "🌲", t["--accent-blue"], rf_mae,  rf_rmse,  rf_r2,  "Candidate", False),
-        (mc3, "Gradient Boosting",   "🏆", "#f59e0b",          test_mae,test_rmse,test_r2, "Champion",  True),
+        (mc1, "Linear Regression",   "📉", t["--text-muted"],     lr_mae,  lr_rmse,  lr_r2,  "Baseline",  False),
+        (mc2, "Random Forest",       "🌲", t["--accent-emerald"], rf_mae,  rf_rmse,  rf_r2,  "Candidate", False),
+        (mc3, "Gradient Boosting",   "🏆", "#f59e0b",             test_mae,test_rmse,test_r2, "Champion",  True),
     ]
     for col, name, ico, col_hex, mae, rmse, r2, role, is_champ in model_cards:
         champ_badge = f"""<div style="font-size:0.7rem;font-weight:700;padding:2px 8px;
@@ -176,7 +176,7 @@ def render_performance():
         fig_res = go.Figure()
         fig_res.add_trace(go.Histogram(
             x=residuals, nbinsx=40,
-            marker_color="#3b82f6", opacity=0.75,
+            marker_color="#166534", opacity=0.75,
             name="Residuals",
         ))
         fig_res.add_vline(x=0, line_color="#10b981", line_width=2,
@@ -202,7 +202,7 @@ def render_performance():
     fig_cv = go.Figure()
     fig_cv.add_trace(go.Bar(
         x=fold_labels, y=cv_maes,
-        marker_color=["#3b82f6","#06b6d4","#8b5cf6","#f59e0b","#10b981"],
+        marker_color=["#166534","#0F766E","#8b5cf6","#f59e0b","#10b981"],
         text=[f"{v:.2f}" for v in cv_maes], textposition="outside",
         name="CV MAE",
     ))

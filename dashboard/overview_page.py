@@ -38,16 +38,16 @@ def render_overview():
     <div class="hero-banner">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.2rem; position:relative; z-index:1;">
             <div>
-                <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:#2563EB; margin-bottom:0.35rem;">
+                <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#166534; margin-bottom:0.35rem;">
                     SIH 2026 · Problem ID SIH26082 · CSE276 Individual Project
                 </div>
-                <h1 style="margin:0; font-size:1.85rem !important; color:#172B4D; line-height:1.25;">
-                    Weather-Aware Air-Pollution Exposure<br><span style="color:#2563EB;">Equity Analysis System</span>
+                <h1 style="margin:0; font-size:1.85rem !important; color:#0F172A; line-height:1.25;">
+                    Weather-Aware Air-Pollution Exposure<br><span style="color:#166534;">Equity Analysis System</span>
                 </h1>
-                <p style="margin:0.6rem 0 0; font-size:0.9rem; color:#64748B; max-width:560px; line-height:1.55;">
+                <p style="margin:0.6rem 0 0; font-size:0.9rem; color:#475569; max-width:560px; line-height:1.55;">
                     An environmental analytics and decision-support platform designed to predict localized AQI and explicitly evaluate spatial exposure disparities across monitoring-density tiers.
                 </p>
-                <div style="margin-top:0.7rem; font-size:0.75rem; color:#172B4D; font-weight:600; display:flex; gap:12px; flex-wrap:wrap;">
+                <div style="margin-top:0.7rem; font-size:0.75rem; color:#0F172A; font-weight:600; display:flex; gap:12px; flex-wrap:wrap;">
                     <span>👤 <strong>Prince Kumar</strong></span>
                     <span>·</span>
                     <span>Roll No: <strong>10</strong></span>
@@ -58,17 +58,17 @@ def render_overview():
                 </div>
             </div>
             <div style="display:flex; gap:0.9rem; flex-wrap:wrap;">
-                <div style="text-align:center; padding:0.85rem 1.35rem; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:14px; box-shadow:0 1px 3px rgba(22,163,74,0.06);">
-                    <div style="font-size:1.6rem; font-weight:800; color:#16A34A;">{r2:.4f}</div>
-                    <div style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#64748B;">Champion R²</div>
+                <div style="text-align:center; padding:0.85rem 1.35rem; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:10px; box-shadow:0 1px 2px rgba(20,83,45,0.04);">
+                    <div style="font-size:1.6rem; font-weight:800; color:#15803D;">{r2:.4f}</div>
+                    <div style="font-size:0.66rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#475569;">Champion R²</div>
                 </div>
-                <div style="text-align:center; padding:0.85rem 1.35rem; background:#FEF2F2; border:1px solid #FECACA; border-radius:14px; box-shadow:0 1px 3px rgba(220,38,38,0.06);">
-                    <div style="font-size:1.6rem; font-weight:800; color:#DC2626;">+{gap:.2f}</div>
-                    <div style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#64748B;">Fairness Gap</div>
+                <div style="text-align:center; padding:0.85rem 1.35rem; background:#FEF2F2; border:1px solid #FECACA; border-radius:10px; box-shadow:0 1px 2px rgba(185,28,28,0.04);">
+                    <div style="font-size:1.6rem; font-weight:800; color:#B91C1C;">+{gap:.2f}</div>
+                    <div style="font-size:0.66rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#475569;">Fairness Gap</div>
                 </div>
-                <div style="text-align:center; padding:0.85rem 1.35rem; background:#EFF6FF; border:1px solid #BFDBFE; border-radius:14px; box-shadow:0 1px 3px rgba(37,99,235,0.06);">
-                    <div style="font-size:1.6rem; font-weight:800; color:#2563EB;">{n_records:,}</div>
-                    <div style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#64748B;">Validated Records</div>
+                <div style="text-align:center; padding:0.85rem 1.35rem; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; box-shadow:0 1px 2px rgba(15,23,42,0.02);">
+                    <div style="font-size:1.6rem; font-weight:800; color:#0F172A;">{n_records:,}</div>
+                    <div style="font-size:0.66rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#475569;">Validated Records</div>
                 </div>
             </div>
         </div>
@@ -79,10 +79,10 @@ def render_overview():
     st.markdown(f"""
     <div class="notification-bar">
         <span class="pulse-dot"></span>
-        <span style="color:#16A34A; font-weight:700;">SYSTEM OPERATIONAL</span>
+        <span style="color:#15803D; font-weight:700;">SYSTEM OPERATIONAL</span>
         &nbsp;·&nbsp; Gradient Boosting Champion Active · R²={r2:.4f} · Test MAE={mae:.2f} AQI
         &nbsp;·&nbsp;
-        <span style="color:#DC2626; font-weight:700;">
+        <span style="color:#B91C1C; font-weight:700;">
             ⚠ Empirical Fairness Gap: Low-density localities exhibit +{gap:.2f} AQI (+{gap_pct:.1f}%) higher error
         </span>
     </div>
@@ -92,12 +92,12 @@ def render_overview():
     section_header("📡", "Executive Key Performance Indicators", "Validated metrics from training and holdout evaluation")
 
     kpi_items = [
-        ("Mean City AQI", f"{df['aqi'].mean():.1f}", "City-wide baseline", "#F59E0B"),
-        ("Model Accuracy", f"{r2*100:.2f}%", "R² explained variance", "#16A34A"),
-        ("Global Test MAE", f"{mae:.2f} AQI", "Gradient Boosting", "#2563EB"),
-        ("Fairness Gap", f"+{gap:.2f} AQI", "Low vs High Density error", "#DC2626"),
-        ("Monitored Zones", f"{n_localities}", "Urban & Peri-Urban", "#7C3AED"),
-        ("Low-Density MAE", f"{low_mae:.2f} AQI", "Underserved regions", "#DC2626"),
+        ("Mean City AQI", f"{df['aqi'].mean():.1f}", "City-wide baseline", "#B45309"),
+        ("Model Accuracy", f"{r2*100:.2f}%", "R² explained variance", "#15803D"),
+        ("Global Test MAE", f"{mae:.2f} AQI", "Gradient Boosting", "#0F766E"),
+        ("Fairness Gap", f"+{gap:.2f} AQI", "Low vs High Density error", "#B91C1C"),
+        ("Monitored Zones", f"{n_localities}", "Urban & Peri-Urban", "#166534"),
+        ("Low-Density MAE", f"{low_mae:.2f} AQI", "Underserved regions", "#B91C1C"),
     ]
 
     cols = st.columns(6)
@@ -141,7 +141,7 @@ def render_overview():
         fig_bar.add_trace(go.Bar(
             x=summary_df["Density Tier"],
             y=summary_df["Empirical MAE"],
-            marker_color=[colors.get(t, "#2563EB") for t in summary_df["Density Tier"]],
+            marker_color=[colors.get(t, "#166534") for t in summary_df["Density Tier"]],
             text=[f"{v:.2f} AQI" for v in summary_df["Empirical MAE"]],
             textposition="outside",
             name="MAE (Error)",

@@ -27,7 +27,7 @@ def render_data_confidence():
     st.markdown(f"""
     <div class="hero-banner">
         <div style="position:relative; z-index:1;">
-            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:#2563EB; margin-bottom:0.35rem;">
+            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:#166534; margin-bottom:0.35rem;">
                 Methodological Integrity Module · Section 9
             </div>
             <h1 style="margin:0; font-size:1.75rem !important; color:#172B4D;">
@@ -43,8 +43,8 @@ def render_data_confidence():
     # ── Conceptual Framework Callout ─────────────────────────────────────────
     st.markdown("""
     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:1.4rem;">
-        <div style="background:#FFFFFF; border:1px solid #BFDBFE; border-left:4px solid #2563EB; border-radius:12px; padding:1.2rem; box-shadow:0 1px 3px rgba(37,99,235,0.06);">
-            <div style="font-weight:800; font-size:1rem; color:#2563EB; margin-bottom:4px;">
+        <div style="background:#FFFFFF; border:1px solid #A7F3D0; border-left:4px solid #166534; border-radius:12px; padding:1.2rem; box-shadow:0 1px 3px rgba(22,101,52,0.06);">
+            <div style="font-weight:800; font-size:1rem; color:#166534; margin-bottom:4px;">
                 🔍 1. Data Confidence (Observational Reliability)
             </div>
             <p style="font-size:0.84rem; color:#64748B; margin:0; line-height:1.55;">

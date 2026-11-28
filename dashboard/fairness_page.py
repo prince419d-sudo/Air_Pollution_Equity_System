@@ -262,7 +262,7 @@ def render_fairness():
     section_header("💡", "Policy Recommendations", "Evidence-based decision support")
 
     recs = [
-        ("📡", t["--accent-blue"],
+        ("📡", t["--accent-emerald"],
          "Deploy Additional Sensors",
          f"Installing 5–10 additional sensors in Low-density localities could reduce the "
          f"fairness gap from +{gap:.2f} to approximately +{max(high_mae, gap - 5*0.12):.2f} AQI."),
@@ -289,10 +289,10 @@ def render_fairness():
     # ── Academic reference ─────────────────────────────────────────────
     st.markdown(f"""
     <div style="background:{t['--bg-elevated']};border:1px solid {t['--border']};
-        border-left:4px solid {t['--accent-blue']};border-radius:12px;padding:1rem 1.2rem;
+        border-left:4px solid {t['--accent-emerald']};border-radius:12px;padding:1rem 1.2rem;
         margin-top:1rem;">
         <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;
-            color:{t['--accent-blue']};font-weight:700;margin-bottom:6px;">
+            color:{t['--accent-emerald']};font-weight:700;margin-bottom:6px;">
             Academic Disclosure
         </div>
         <p style="margin:0;font-size:0.8rem;color:{t['--text-secondary']};">

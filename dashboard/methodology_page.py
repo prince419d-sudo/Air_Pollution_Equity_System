@@ -22,7 +22,7 @@ def render_methodology():
     <div class="hero-banner" style="padding:1.8rem 2rem;margin-bottom:1rem;">
         <div style="position:relative;z-index:1;">
             <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;
-                color:#166534;font-weight:700;margin-bottom:0.4rem;">
+                color:#059669;font-weight:700;margin-bottom:0.4rem;">
                 Academic Documentation · SIH26082 · Methodology
             </div>
             <h1 style="margin:0;font-size:1.75rem !important;color:#172B4D;">
@@ -52,7 +52,7 @@ def render_methodology():
               "Train and compare Linear Regression, Random Forest, GBR",
               "Evaluate using MAE, RMSE, R² on a held-out test set",
               "Locality-based spatial validation for generalization testing"],
-             "#166534"),
+             "#059669"),
             ("2", "⚖️", "Fairness Evaluation",
              "Explicitly test whether prediction error is systematically higher in "
              "lower-monitoring-density localities.",
@@ -218,7 +218,7 @@ def render_methodology():
             ("#10b981", "✅", "Transparency Measure",
              "The dashboard displays a per-locality Data Confidence Indicator alongside AQI. "
              "Low-density localities show lower confidence scores, making the uncertainty visible."),
-            ("#166534", "💡", "Policy Pathway",
+            ("#059669", "💡", "Policy Pathway",
              "Deploying 5–10 additional sensors in Low-density localities can reduce the fairness "
              "gap by an estimated 60–70% based on the simulator projection."),
         ]
@@ -313,7 +313,7 @@ def render_methodology():
             <div style="background:{t['--bg-elevated']};border:1px solid {t['--border']};
                 border-radius:12px;padding:0.9rem 1.1rem;margin-bottom:0.6rem;
                 display:flex;gap:14px;align-items:flex-start;">
-                <div style="background:linear-gradient(135deg,#166534,#0F766E);
+                <div style="background:linear-gradient(135deg,#059669,#0F766E);
                     border-radius:8px;padding:0.3rem 0.7rem;font-size:0.75rem;
                     font-weight:800;color:#fff;white-space:nowrap;flex-shrink:0;">{co_id}</div>
                 <div>

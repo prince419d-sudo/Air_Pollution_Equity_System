@@ -69,7 +69,7 @@ def render_explainability():
     <div class="hero-banner" style="padding:1.8rem 2rem;margin-bottom:1rem;">
         <div style="position:relative;z-index:1;">
             <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;
-                color:#166534;font-weight:700;margin-bottom:0.4rem;">
+                color:#059669;font-weight:700;margin-bottom:0.4rem;">
                 Model Explainability · Explainable AI (XAI)
             </div>
             <h1 style="margin:0;font-size:1.75rem !important;color:#172B4D;">
@@ -113,7 +113,7 @@ def render_explainability():
             y=fi_df["Feature"],
             orientation="h",
             marker_color=bar_colors,
-            marker_line_color="#166534",
+            marker_line_color="#059669",
             marker_line_width=1,
             text=[f"{v:.2f}%" for v in fi_df["Importance"]],
             textposition="outside",
@@ -200,7 +200,7 @@ def render_explainability():
         fig_sens = go.Figure()
         fig_sens.add_trace(go.Scatter(
             x=x_vals, y=y_vals, mode="lines",
-            line=dict(color="#166534", width=2.5),
+            line=dict(color="#059669", width=2.5),
             fill="tozeroy", fillcolor="rgba(22,101,52,0.1)",
             name="AQI Response",
         ))

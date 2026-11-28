@@ -28,7 +28,7 @@ def render_aqi_analytics():
     st.markdown(f"""
     <div class="hero-banner">
         <div style="position:relative; z-index:1;">
-            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:#166534; margin-bottom:0.35rem;">
+            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:#059669; margin-bottom:0.35rem;">
                 Environmental Analytics Module · Section 2
             </div>
             <h1 style="margin:0; font-size:1.75rem !important; color:#172B4D;">
@@ -68,7 +68,7 @@ def render_aqi_analytics():
     # ── KPI Row ──────────────────────────────────────────────────────────────
     section_header("📈", "Criteria Pollutant Summary", "Observed means and maximums across filtered zones")
     pollutants = [
-        ("PM2.5 (μg/m³)", "pm2_5_ugm3", 60.0, "#166534"),
+        ("PM2.5 (μg/m³)", "pm2_5_ugm3", 60.0, "#059669"),
         ("PM10 (μg/m³)", "pm10_ugm3", 100.0, "#0F766E"),
         ("NO₂ (μg/m³)", "no2_ugm3", 80.0, "#F59E0B"),
         ("SO₂ (μg/m³)", "so2_ugm3", 80.0, "#7C3AED"),

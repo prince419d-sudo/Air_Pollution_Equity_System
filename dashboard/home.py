@@ -125,11 +125,11 @@ def render_home():
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.2rem; position:relative; z-index:1;">
             <div>
                 <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase;
-                    letter-spacing:0.12em; color:#166534; margin-bottom:0.4rem;">
+                    letter-spacing:0.12em; color:#059669; margin-bottom:0.4rem;">
                     SIH 2026 · Problem SIH26082 · Decision Support
                 </div>
                 <h1 style="margin:0; font-size:1.95rem !important; color:#172B4D; line-height:1.2;">
-                    Weather-Aware Air-Quality<br><span style="color:#166534;">Equity Analysis System</span>
+                    Weather-Aware Air-Quality<br><span style="color:#059669;">Equity Analysis System</span>
                 </h1>
                 <p style="margin:0.7rem 0 0; font-size:0.92rem; color:#64748B; max-width:540px; line-height:1.6;">
                     Enterprise AI platform for localized AQI forecasting with built-in fairness auditing
@@ -152,7 +152,7 @@ def render_home():
                 <div style="text-align:center; padding:0.85rem 1.4rem;
                     background:#ECFDF5; border:1px solid #A7F3D0;
                     border-radius:14px; box-shadow:0 1px 3px rgba(22,101,52,0.08);">
-                    <div style="font-size:1.65rem;font-weight:800;color:#166534;">{n_rec:,}</div>
+                    <div style="font-size:1.65rem;font-weight:800;color:#059669;">{n_rec:,}</div>
                     <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#64748B;">Validated Records</div>
                 </div>
             </div>

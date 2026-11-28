@@ -38,11 +38,11 @@ def render_overview():
     <div class="hero-banner">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.2rem; position:relative; z-index:1;">
             <div>
-                <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#166534; margin-bottom:0.35rem;">
+                <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#059669; margin-bottom:0.35rem;">
                     SIH 2026 · Problem ID SIH26082 · CSE276 Individual Project
                 </div>
                 <h1 style="margin:0; font-size:1.85rem !important; color:#0F172A; line-height:1.25;">
-                    Weather-Aware Air-Pollution Exposure<br><span style="color:#166534;">Equity Analysis System</span>
+                    Weather-Aware Air-Pollution Exposure<br><span style="color:#059669;">Equity Analysis System</span>
                 </h1>
                 <p style="margin:0.6rem 0 0; font-size:0.9rem; color:#475569; max-width:560px; line-height:1.55;">
                     An environmental analytics and decision-support platform designed to predict localized AQI and explicitly evaluate spatial exposure disparities across monitoring-density tiers.
@@ -96,7 +96,7 @@ def render_overview():
         ("Model Accuracy", f"{r2*100:.2f}%", "R² explained variance", "#15803D"),
         ("Global Test MAE", f"{mae:.2f} AQI", "Gradient Boosting", "#0F766E"),
         ("Fairness Gap", f"+{gap:.2f} AQI", "Low vs High Density error", "#B91C1C"),
-        ("Monitored Zones", f"{n_localities}", "Urban & Peri-Urban", "#166534"),
+        ("Monitored Zones", f"{n_localities}", "Urban & Peri-Urban", "#059669"),
         ("Low-Density MAE", f"{low_mae:.2f} AQI", "Underserved regions", "#B91C1C"),
     ]
 
@@ -141,7 +141,7 @@ def render_overview():
         fig_bar.add_trace(go.Bar(
             x=summary_df["Density Tier"],
             y=summary_df["Empirical MAE"],
-            marker_color=[colors.get(t, "#166534") for t in summary_df["Density Tier"]],
+            marker_color=[colors.get(t, "#059669") for t in summary_df["Density Tier"]],
             text=[f"{v:.2f} AQI" for v in summary_df["Empirical MAE"]],
             textposition="outside",
             name="MAE (Error)",

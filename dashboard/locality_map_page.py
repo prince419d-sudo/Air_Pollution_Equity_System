@@ -27,7 +27,7 @@ def render_locality_map():
     st.markdown(f"""
     <div class="hero-banner">
         <div style="position:relative; z-index:1;">
-            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:#166534; margin-bottom:0.35rem;">
+            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:#059669; margin-bottom:0.35rem;">
                 Spatial Geospatial Intelligence · Section 4
             </div>
             <h1 style="margin:0; font-size:1.75rem !important; color:#172B4D;">

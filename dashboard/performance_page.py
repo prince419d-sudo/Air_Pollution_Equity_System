@@ -176,7 +176,7 @@ def render_performance():
         fig_res = go.Figure()
         fig_res.add_trace(go.Histogram(
             x=residuals, nbinsx=40,
-            marker_color="#166534", opacity=0.75,
+            marker_color="#059669", opacity=0.75,
             name="Residuals",
         ))
         fig_res.add_vline(x=0, line_color="#10b981", line_width=2,
@@ -202,7 +202,7 @@ def render_performance():
     fig_cv = go.Figure()
     fig_cv.add_trace(go.Bar(
         x=fold_labels, y=cv_maes,
-        marker_color=["#166534","#0F766E","#8b5cf6","#f59e0b","#10b981"],
+        marker_color=["#059669","#0F766E","#8b5cf6","#f59e0b","#10b981"],
         text=[f"{v:.2f}" for v in cv_maes], textposition="outside",
         name="CV MAE",
     ))

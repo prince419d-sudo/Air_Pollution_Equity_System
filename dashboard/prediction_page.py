@@ -97,7 +97,7 @@ def render_prediction():
     <div class="hero-banner" style="padding:1.8rem 2rem; margin-bottom:1rem;">
         <div style="position:relative;z-index:1;">
             <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;
-                color:#166534;font-weight:700;margin-bottom:0.4rem;">
+                color:#059669;font-weight:700;margin-bottom:0.4rem;">
                 AI Prediction Engine · GBR Champion
             </div>
             <h1 style="margin:0;font-size:1.75rem !important;color:#172B4D;">
@@ -118,7 +118,7 @@ def render_prediction():
         # ── STEP 1: Location ─────────────────────────────────────────
         st.markdown(f"""
         <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;
-            font-weight:700;color:#166534;margin-bottom:0.4rem;">
+            font-weight:700;color:#059669;margin-bottom:0.4rem;">
             Step 1 — Location & Monitoring Density
         </div>""", unsafe_allow_html=True)
 
@@ -142,7 +142,7 @@ def render_prediction():
         # ── STEP 2: Weather ──────────────────────────────────────────
         st.markdown(f"""
         <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;
-            font-weight:700;color:#166534;margin-bottom:0.4rem;margin-top:0.8rem;">
+            font-weight:700;color:#059669;margin-bottom:0.4rem;margin-top:0.8rem;">
             Step 2 — Meteorological Parameters
         </div>""", unsafe_allow_html=True)
 
@@ -254,39 +254,74 @@ def render_prediction():
         }
         icon = cat_badge_map.get(cat, "⚪")
 
-        # ── AQI Gauges ────────────────────────────────────────────────
-        section_header("🎯", "Predicted AQI & Data Confidence", "Real-time GBR model estimation with calibrated certainty")
+        # ── Sleek KPI Cards (Replaced bulky radial gauges) ─────────────
+        section_header("", "Forecast Result & Data Confidence", "Empirical GBR model estimation with calibrated certainty")
 
-        g1, g2 = st.columns(2)
-        with g1:
-            st.plotly_chart(
-                gauge_chart(aqi_pred, "AQI Estimate", 0, 500, theme),
-                use_container_width=True,
-            )
-        with g2:
-            st.plotly_chart(
-                gauge_chart(conf_score, "Data Confidence Score", 0, 100, theme, thresholds=[
-                    (0,  40,  "#EF4444"),
-                    (40, 65,  "#F59E0B"),
-                    (65, 80,  "#F97316"),
-                    (80, 100, "#16A34A"),
-                ]),
-                use_container_width=True,
-            )
-
-        # ── AQI badge + Health Advisory ──────────────────────────────
         st.markdown(f"""
-        <div style="background:{col_hex}10;border:1px solid {col_hex}33;
-            border-left:5px solid {col_hex};border-radius:12px;
-            padding:1rem 1.25rem;margin-bottom:0.8rem;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.4rem;flex-wrap:wrap;">
-                <span style="font-size:1.4rem;">{icon}</span>
-                <span style="font-size:1.15rem;font-weight:800;color:{col_hex};">{cat}</span>
-                <span style="font-size:1.6rem;font-weight:800;color:#172B4D;margin-left:auto;">
-                    AQI {aqi_pred:.1f}
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:1rem;">
+            <div class="stat-card" style="text-align:left; padding:1.1rem 1.25rem;">
+                <div class="sc-label" style="display:flex; justify-content:space-between; align-items:center;">
+                    <span>Predicted AQI</span>
+                    <span class="metric-pill" style="background:{col_hex}14; color:{col_hex}; border:1px solid {col_hex}33;">{cat}</span>
+                </div>
+                <div class="sc-val" style="color:#0F172A; font-size:2rem; margin:0.35rem 0;">{aqi_pred:.1f}</div>
+                <div class="sc-delta" style="color:{col_hex}; font-weight:600;">{cat} Standard Tier</div>
+            </div>
+            <div class="stat-card" style="text-align:left; padding:1.1rem 1.25rem;">
+                <div class="sc-label" style="display:flex; justify-content:space-between; align-items:center;">
+                    <span>Data Confidence</span>
+                    <span class="metric-pill pill-green">{conf_rating}</span>
+                </div>
+                <div class="sc-val" style="color:#059669; font-size:2rem; margin:0.35rem 0;">{conf_score:.1f}%</div>
+                <div class="sc-delta">Ground-truth sensor coverage score</div>
+            </div>
+            <div class="stat-card" style="text-align:left; padding:1.1rem 1.25rem;">
+                <div class="sc-label" style="display:flex; justify-content:space-between; align-items:center;">
+                    <span>95% Uncertainty Bound</span>
+                    <span class="metric-pill" style="background:#F1F5F9; color:#475569; border:1px solid #E2E8F0;">GBR Residuals</span>
+                </div>
+                <div class="sc-val" style="color:#0F766E; font-size:2rem; margin:0.35rem 0;">±{half_width:.1f}</div>
+                <div class="sc-delta">Interval: [{lo_int:.1f} – {hi_int:.1f}] AQI</div>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        # ── Sleek Continuous AQI Spectrum Meter ──────────────────────
+        pct_pos = min(100.0, max(0.0, (aqi_pred / 500.0) * 100.0))
+        st.markdown(f"""
+        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:0.95rem 1.2rem; margin-bottom:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#475569;">
+                    Continuous AQI Spectrum (0 – 500)
+                </span>
+                <span style="font-size:0.78rem; font-weight:700; color:{col_hex};">
+                    Current: {aqi_pred:.1f} ({cat})
                 </span>
             </div>
-            <p style="margin:0;font-size:0.85rem;color:#64748B;line-height:1.5;">{advice_text}</p>
+            <div style="position:relative; height:10px; border-radius:999px; background:linear-gradient(to right, #15803D 0%, #84CC16 20%, #F59E0B 40%, #EA580C 60%, #DC2626 80%, #7F1D1D 100%); margin:0.9rem 0 0.5rem 0;">
+                <div style="position:absolute; left:calc({pct_pos:.1f}% - 6px); top:-5px; width:12px; height:20px; background:#0F172A; border:2px solid #FFFFFF; border-radius:4px; box-shadow:0 1px 3px rgba(0,0,0,0.35);"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.65rem; color:#64748B; font-weight:600;">
+                <span>0 Good</span>
+                <span>100 Satisfactory</span>
+                <span>200 Moderate</span>
+                <span>300 Poor</span>
+                <span>400 Very Poor</span>
+                <span>500 Severe</span>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        # ── Health Advisory ──────────────────────────────────────────
+        st.markdown(f"""
+        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px;
+            padding:0.95rem 1.2rem; margin-bottom:1rem; box-shadow:0 1px 2px rgba(15,23,42,0.02);">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:0.35rem;">
+                <span style="font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:{col_hex};">
+                    Health Advisory & Guidance
+                </span>
+            </div>
+            <p style="margin:0; font-size:0.84rem; color:#475569; line-height:1.55;">{advice_text}</p>
         </div>
         """, unsafe_allow_html=True)
 

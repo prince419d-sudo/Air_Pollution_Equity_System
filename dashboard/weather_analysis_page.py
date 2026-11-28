@@ -28,7 +28,7 @@ def render_weather_analysis():
     st.markdown(f"""
     <div class="hero-banner">
         <div style="position:relative; z-index:1;">
-            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#166534; margin-bottom:0.35rem;">
+            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#059669; margin-bottom:0.35rem;">
                 Atmospheric Dynamics Module · Section 3
             </div>
             <h1 style="margin:0; font-size:1.75rem !important; color:#0F172A;">
@@ -50,7 +50,7 @@ def render_weather_analysis():
         st.markdown(f"""
         <div class="stat-card">
             <div class="sc-label">Mean Ventilation Index</div>
-            <div class="sc-val" style="color:#166534;">{v_mean:.1f}</div>
+            <div class="sc-val" style="color:#059669;">{v_mean:.1f}</div>
             <div class="sc-delta">m²/s (Dilution Capacity)</div>
         </div>
         """, unsafe_allow_html=True)

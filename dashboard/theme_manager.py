@@ -10,16 +10,15 @@ import plotly.express as px
 import numpy as np
 
 # ─────────────────────────────────────────────────────────────────────────────
-#  Design Tokens (Refined Forest-Green & Slate Editorial Palette)
+#  Design Tokens (Refined Emerald & Slate Editorial Palette)
 #  Primary Canvas / Background: #F8FAFC
-#  Cards & Panels:              #FFFFFF
-#  Primary Brand & Accent:      #14532D, #166534
+#  Cards & Panels:              #FFFFFF (1px solid #E2E8F0)
+#  Primary Brand & Accent:      #059669, #064E3B
 #  Active Tint Fill:            #ECFDF5
-#  Secondary Warm & Accent:     #B45309, #0F766E
+#  Secondary & Status Tokens:   #0F766E (Teal), #B45309 (Amber), #DC2626 (Alert)
 #  Primary Text:                #0F172A
-#  Secondary Text:              #475569
+#  Secondary Text:              #475569, #64748B
 #  Borders:                     #E2E8F0
-#  Status: Good #15803D | Warning #B45309 | Danger #B91C1C
 # ─────────────────────────────────────────────────────────────────────────────
 LIGHT_TOKENS = {
     "--bg-base":         "#F8FAFC",
@@ -31,23 +30,23 @@ LIGHT_TOKENS = {
     "--text-primary":    "#0F172A",
     "--text-secondary":  "#475569",
     "--text-muted":      "#64748B",
-    "--accent-forest":   "#14532D",
-    "--accent-emerald":  "#166534",
+    "--accent-forest":   "#064E3B",
+    "--accent-emerald":  "#059669",
     "--accent-teal":     "#0F766E",
     "--accent-amber":    "#B45309",
     "--accent-orange":   "#B45309",
-    "--accent-danger":   "#B91C1C",
-    "--accent-red":      "#B91C1C",
-    "--accent-green":    "#166534",
+    "--accent-danger":   "#DC2626",
+    "--accent-red":      "#DC2626",
+    "--accent-green":    "#059669",
     "--accent-purple":   "#7C3AED",
-    "--accent-blue":     "#166534",  # Forest emerald token alias
-    "--primary":         "#166534",
+    "--accent-blue":     "#059669",  # Emerald token alias
+    "--primary":         "#059669",
     "--secondary":       "#0F766E",
     "--accent-tint":     "#ECFDF5",
     "--accent-tint-brd": "#A7F3D0",
     "--gradient-hero":   "linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 70%, #F0FDF4 100%)",
     "--gradient-card":   "#FFFFFF",
-    "--shadow-card":     "0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02)",
+    "--shadow-card":     "0 1px 3px rgba(15, 23, 42, 0.03), 0 1px 2px rgba(15, 23, 42, 0.02)",
     "--plotly-bg":       "#FFFFFF",
     "--plotly-paper":    "#FFFFFF",
     "--plotly-text":     "#0F172A",
@@ -84,6 +83,10 @@ def inject_css(theme: str = "Light"):
 {vars_css}
 }}
 
+html {
+    scroll-behavior: smooth !important;
+}
+
 html, body, [data-testid="stAppViewContainer"] {{
     background: #F8FAFC !important;
     font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
@@ -95,18 +98,13 @@ html, body, [data-testid="stAppViewContainer"] {{
 }}
 
 [data-testid="block-container"] {{
-    padding: 1.4rem 2.4rem 2.8rem !important;
-    max-width: 1440px !important;
+    padding: 0.8rem 2rem 4rem !important;
+    max-width: 1400px !important;
 }}
 
-[data-testid="stSidebar"] {{
-    background: #FFFFFF !important;
-    border-right: 1px solid #E2E8F0 !important;
-    box-shadow: 1px 0 3px rgba(15, 23, 42, 0.02) !important;
-}}
-
-[data-testid="stSidebar"] > div:first-child {{
-    padding-top: 0 !important;
+/* Completely hide sidebar for full website layout */
+[data-testid="stSidebar"], [data-testid="collapsedControl"] {{
+    display: none !important;
 }}
 
 #MainMenu, footer, [data-testid="stHeader"] {{ display:none !important; }}
@@ -164,9 +162,9 @@ p, li {{
 
 /* Primary & Action Buttons (Emerald/Forest) */
 .stButton > button {{
-    background: #166534 !important;
+    background: #059669 !important;
     color: #FFFFFF !important;
-    border: 1px solid #14532D !important;
+    border: 1px solid #064E3B !important;
     border-radius: 8px !important;
     padding: 0.5rem 1.2rem !important;
     font-size: 0.84rem !important;
@@ -176,7 +174,7 @@ p, li {{
     box-shadow: 0 1px 2px rgba(20, 83, 45, 0.15) !important;
 }}
 .stButton > button:hover {{
-    background: #14532D !important;
+    background: #064E3B !important;
     border-color: #052e16 !important;
 }}
 
@@ -202,9 +200,9 @@ p, li {{
 }}
 [data-testid="stSidebar"] .stButton > button[kind="primary"] {{
     background: #ECFDF5 !important;
-    color: #14532D !important;
+    color: #064E3B !important;
     border: 1px solid #A7F3D0 !important;
-    border-left: 4px solid #166534 !important;
+    border-left: 4px solid #059669 !important;
     font-weight: 700 !important;
 }}
 
@@ -225,7 +223,7 @@ p, li {{
     border: none !important;
 }}
 [data-testid="stTabs"] [role="tab"][aria-selected="true"] {{
-    background: #166534 !important;
+    background: #059669 !important;
     color: #FFFFFF !important;
 }}
 
@@ -244,7 +242,7 @@ p, li {{
 [data-testid="stSelectbox"] > div > div:hover,
 [data-testid="stNumberInput"] input:focus,
 [data-testid="stTextInput"] input:focus {{
-    border-color: #166534 !important;
+    border-color: #059669 !important;
     box-shadow: 0 0 0 2px rgba(22, 101, 52, 0.15) !important;
 }}
 
@@ -257,36 +255,139 @@ p, li {{
     overflow: hidden !important;
 }}
 
-/* Section Headers */
+/* Section Anchors & Sticky Top Navbar */
+.section-anchor {{
+    scroll-margin-top: 82px;
+    padding-top: 0.8rem;
+    display: block;
+}}
+
+.top-nav-container {{
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid #E2E8F0;
+    margin: -0.8rem -2rem 1.6rem -2rem;
+    padding: 0.65rem 2rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}}
+.top-nav-inner {{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}}
+.brand-block {{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none !important;
+}}
+.brand-logo {{
+    font-size: 1.35rem;
+    line-height: 1;
+}}
+.brand-title {{
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.02em;
+}}
+.brand-accent {{
+    color: #059669;
+    margin-left: 2px;
+}}
+.brand-badge {{
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #ECFDF5;
+    color: #064E3B;
+    border: 1px solid #A7F3D0;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-left: 4px;
+}}
+.nav-links {{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}}
+.nav-link {{
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: #475569;
+    padding: 0.35rem 0.6rem;
+    border-radius: 6px;
+    text-decoration: none !important;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}}
+.nav-link:hover {{
+    color: #064E3B !important;
+    background: #ECFDF5;
+}}
+.student-meta-badge {{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.72rem;
+    white-space: nowrap;
+}}
+.sm-name {{
+    font-weight: 800;
+    color: #0F172A;
+}}
+.sm-divider {{
+    color: #CBD5E1;
+}}
+.sm-item {{
+    color: #475569;
+    font-weight: 600;
+}}
+.sm-tag {{
+    font-weight: 700;
+    color: #059669;
+}}
+
+/* Clean Section Headers */
 .section-header {{
-    display: flex; align-items: center; gap: 9px;
-    margin: 1.5rem 0 0.85rem;
-    padding-bottom: 0.45rem;
+    display: flex; align-items: center; gap: 8px;
+    margin: 1.4rem 0 0.8rem;
+    padding-bottom: 0.4rem;
     border-bottom: 1px solid #E2E8F0;
 }}
 .section-header .sh-icon {{
-    width: 28px; height: 28px; border-radius: 6px;
-    background: #ECFDF5;
-    border: 1px solid #A7F3D0;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px;
+    font-size: 1.1rem;
+    line-height: 1;
 }}
 .section-header .sh-title {{
-    font-size: 0.98rem; font-weight: 700;
+    font-size: 0.95rem; font-weight: 700;
     color: #0F172A; letter-spacing: -0.01em;
 }}
 .section-header .sh-sub {{
-    font-size: 0.74rem; color: #475569; font-weight: 400;
+    font-size: 0.73rem; color: #64748B; font-weight: 400; margin-top: 1px;
 }}
 
-/* Stat Cards */
+/* Stat Cards (Crisp 1px border, subtle elevation, no thick left border) */
 .stat-card {{
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
     border-radius: 10px;
     padding: 1rem 0.9rem;
     text-align: center;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     margin-bottom: 0.4rem;
 }}
 .stat-card .sc-val {{
@@ -303,15 +404,24 @@ p, li {{
     margin-top: 2px;
 }}
 
-/* Editorial Hero Banner */
+/* Modern Clean Hero Banner (No thick left border, no heavy drop shadow) */
 .hero-banner {{
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
-    border-left: 4px solid #166534;
     border-radius: 12px;
     padding: 1.8rem 2.2rem;
     margin-bottom: 1.2rem;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+}}
+
+/* Scrollable Website Band Container */
+.website-band {{
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 1.8rem 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
 }}
 
 .notification-bar {{
@@ -320,14 +430,14 @@ p, li {{
     border-radius: 8px;
     padding: 0.55rem 1rem;
     font-size: 0.8rem;
-    color: #14532D;
+    color: #064E3B;
     display: flex; align-items: center; gap: 8px;
     margin-bottom: 1.1rem;
 }}
 
 .pulse-dot {{
     width: 7px; height: 7px; border-radius: 50%;
-    background: #15803D;
+    background: #059669;
     display: inline-block;
 }}
 
@@ -344,14 +454,14 @@ p, li {{
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
 }}
 .feature-icon {{
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
     background: #ECFDF5;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     flex-shrink: 0;
 }}
 .progress-bar-wrap {{
@@ -362,7 +472,7 @@ p, li {{
     width: 100%;
 }}
 .progress-bar-fill {{
-    background: #166534;
+    background: #059669;
     height: 100%;
     border-radius: 999px;
     transition: width 0.3s ease;
@@ -373,7 +483,7 @@ p, li {{
     border-radius: 10px;
     padding: 1.1rem 1.3rem;
     margin-bottom: 0.8rem;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
 }}
 .metric-pill {{
     display: inline-block;
@@ -384,7 +494,7 @@ p, li {{
 }}
 .pill-green, .pill-blue {{
     background: #ECFDF5;
-    color: #166534;
+    color: #064E3B;
     border: 1px solid #A7F3D0;
 }}
 .pill-amber {{
@@ -394,7 +504,7 @@ p, li {{
 }}
 .pill-red {{
     background: #FEE2E2;
-    color: #B91C1C;
+    color: #DC2626;
     border: 1px solid #FECACA;
 }}
 
@@ -406,14 +516,55 @@ p, li {{
     st.markdown(css, unsafe_allow_html=True)
 
 
+def render_sticky_top_navbar():
+    """Renders the sticky top navigation bar for the scrollable website layout."""
+    st.markdown("""
+    <div class="top-nav-container">
+        <div class="top-nav-inner">
+            <div class="brand-block">
+                <span class="brand-logo">🌐</span>
+                <div style="line-height:1.2;">
+                    <div class="brand-title">AirEquity<span class="brand-accent">AI</span> <span class="brand-badge">SIH26082</span></div>
+                    <div style="font-size:0.65rem; color:#64748B; font-weight:600; letter-spacing:0.04em;">ENVIRONMENTAL DECISION SUPPORT</div>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="#overview" class="nav-link">Overview</a>
+                <a href="#analytics" class="nav-link">Analytics</a>
+                <a href="#weather" class="nav-link">Weather</a>
+                <a href="#map" class="nav-link">Map</a>
+                <a href="#equity" class="nav-link">Equity</a>
+                <a href="#predict" class="nav-link">Prediction</a>
+                <a href="#xai" class="nav-link">Explainability</a>
+                <a href="#fairness" class="nav-link">Fairness</a>
+                <a href="#confidence" class="nav-link">Confidence</a>
+                <a href="#recommendations" class="nav-link">Recommendations</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+            <div class="student-meta-badge">
+                <span class="sm-name">Prince Kumar</span>
+                <span class="sm-divider">·</span>
+                <span class="sm-item">Roll 10</span>
+                <span class="sm-divider">·</span>
+                <span class="sm-item">K3P25IL</span>
+                <span class="sm-divider">·</span>
+                <span class="sm-item">CSE276</span>
+                <span class="sm-divider">·</span>
+                <span class="sm-tag">SIH26082</span>
+            </div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+
 def plotly_theme(theme: str = "Light") -> dict:
-    """Returns Plotly layout dictionary styled with the Forest-Green & Slate palette."""
+    """Returns Plotly layout dictionary styled with the Emerald & Slate palette."""
     return dict(
         paper_bgcolor="#FFFFFF",
         plot_bgcolor="#FFFFFF",
         font_color="#0F172A",
         font_family="'Plus Jakarta Sans', -apple-system, sans-serif",
-        colorway=["#166534", "#0F766E", "#B45309", "#B91C1C", "#15803D", "#475569"],
+        colorway=["#059669", "#0F766E", "#B45309", "#DC2626", "#7C3AED", "#475569"],
         xaxis=dict(
             gridcolor="#F1F5F9",
             zerolinecolor="#F1F5F9",
@@ -448,7 +599,7 @@ def apply_plotly_theme(fig, theme: str = "Light"):
     return fig
 
 
-def add_polyfit_trendline(fig, x_data, y_data, color="#14532D", name="OLS Trendline"):
+def add_polyfit_trendline(fig, x_data, y_data, color="#064E3B", name="OLS Trendline"):
     """
     Safely computes and overlays a linear regression line using numpy.polyfit.
     Guards against missing data, NaNs, non-numerics, and zero-variance inputs without statsmodels.
@@ -488,7 +639,7 @@ def gauge_chart(value: float, title: str, min_val: float, max_val: float, theme:
             (300, 500, "#7F1D1D"),
         ]
     steps = [dict(range=[lo, hi], color=col) for lo, hi, col in thresholds]
-    active_col = "#166534"
+    active_col = "#059669"
     for lo, hi, col in thresholds:
         if lo <= value <= hi:
             active_col = col
@@ -527,8 +678,8 @@ def radar_chart(categories: list, values: list, title: str, theme: str = "Light"
         theta=categories + [categories[0]],
         fill="toself",
         fillcolor="rgba(22, 101, 52, 0.12)",
-        line=dict(color="#166534", width=2.2),
-        marker=dict(size=6, color="#166534"),
+        line=dict(color="#059669", width=2.2),
+        marker=dict(size=6, color="#059669"),
     ))
     fig.update_layout(
         template="plotly_white",
@@ -549,13 +700,13 @@ def radar_chart(categories: list, values: list, title: str, theme: str = "Light"
 
 
 def section_header(icon: str, title: str, subtitle: str = ""):
-    """Renders an editorial section header."""
+    """Renders a clean modern section header."""
     sub = f'<div class="sh-sub">{subtitle}</div>' if subtitle else ""
+    ico_html = f'<span class="sh-icon">{icon}</span> ' if icon else ""
     st.markdown(f"""
     <div class="section-header">
-        <div class="sh-icon">{icon}</div>
         <div>
-            <div class="sh-title">{title}</div>
+            <div class="sh-title">{ico_html}{title}</div>
             {sub}
         </div>
     </div>""", unsafe_allow_html=True)

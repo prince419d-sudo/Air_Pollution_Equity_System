@@ -83,9 +83,9 @@ def inject_css(theme: str = "Light"):
 {vars_css}
 }}
 
-html {
+html {{
     scroll-behavior: smooth !important;
-}
+}}
 
 html, body, [data-testid="stAppViewContainer"] {{
     background: #F8FAFC !important;

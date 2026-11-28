@@ -40,6 +40,8 @@ LIGHT_TOKENS = {
     "--accent-indigo":   "#6366F1",
     "--accent-tint":     "#ECFDF5",
     "--accent-tint-brd": "#A7F3D0",
+    "--primary":         "#059669",
+    "--secondary":       "#0F766E",
     "--gradient-hero":   "linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 70%, #F0FDF4 100%)",
     "--shadow-card":     "0 1px 3px rgba(15, 23, 42, 0.05)",
     "--plotly-bg":       "#FFFFFF",

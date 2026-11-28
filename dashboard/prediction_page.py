@@ -193,7 +193,7 @@ def render_prediction():
         # ── STEP 3: Pollutants ───────────────────────────────────────
         st.markdown(f"""
         <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;
-            font-weight:700;color:{t['--primary']};margin-bottom:0.4rem;margin-top:0.8rem;">
+            font-weight:700;color:{t.get('--accent-emerald', '#059669')};margin-bottom:0.4rem;margin-top:0.8rem;">
             Step 3 — Pollutant Telemetry
         </div>""", unsafe_allow_html=True)
 

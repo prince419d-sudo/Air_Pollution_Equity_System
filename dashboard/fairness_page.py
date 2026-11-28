@@ -262,15 +262,15 @@ def render_fairness():
     section_header("💡", "Policy Recommendations", "Evidence-based decision support")
 
     recs = [
-        ("📡", t["--accent-emerald"],
+        ("📡", t.get("--accent-emerald", "#059669"),
          "Deploy Additional Sensors",
          f"Installing 5–10 additional sensors in Low-density localities could reduce the "
          f"fairness gap from +{gap:.2f} to approximately +{max(high_mae, gap - 5*0.12):.2f} AQI."),
-        ("📊", t["--accent-purple"],
+        ("📊", t.get("--accent-purple", "#6366F1"),
          "Report Confidence Alongside AQI",
          "Public-facing dashboards should include a data-confidence indicator so communities "
          "are aware when predictions carry higher uncertainty."),
-        ("🏛️", t["--accent-orange"],
+        ("🏛️", t.get("--accent-orange", "#B45309"),
          "Prioritise Environmental Justice Zones",
          "Localities classified as Low monitoring density should be prioritised in pollution "
          "control policy given the higher prediction uncertainty and potential AQI under-reporting."),

@@ -209,7 +209,8 @@ def render_prediction():
             o3   = st.number_input("O₃ (μg/m³)",     0.0, 300.0, 48.0, 1.0, key="pred_o3")
 
         st.markdown("<br>", unsafe_allow_html=True)
-        predict_btn = st.button("🚀 Generate AQI Prediction", use_container_width=True, key="pred_btn")
+        # Interactive live recalculation happens on every input change; button adds explicitly to history log
+        predict_btn = st.button("📌 Log Scenario to Session History", use_container_width=True, key="pred_btn")
 
     with right_col:
         # Build payload matching the actual trained ML model schema

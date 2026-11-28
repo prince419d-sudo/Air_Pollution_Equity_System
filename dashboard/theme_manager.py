@@ -9,15 +9,17 @@ import plotly.express as px
 import numpy as np
 
 # ─────────────────────────────────────────────────────────────────────────────
-#  Design Tokens (Refined Emerald & Slate Editorial Palette)
-#  Primary Canvas / Background: #F8FAFC
-#  Cards & Panels:              #FFFFFF (1px solid #E2E8F0)
-#  Primary Brand & Accent:      #059669, #064E3B
-#  Active Tint Fill:            #ECFDF5
-#  Secondary & Status Tokens:   #0F766E (Teal), #B45309 (Amber), #DC2626 (Alert)
-#  Primary Text:                #0F172A
-#  Secondary Text:              #475569, #64748B
-#  Borders:                     #E2E8F0
+#  Design Tokens: "Nordic Slate & Botanical Emerald" High-Contrast System
+#  Canvas Background:       #F8FAFC (Cool Alabaster)
+#  Cards & Elevated Panels: #FFFFFF (1px solid #E2E8F0, subtle elevation)
+#  Primary Brand:           #0F766E (Deep Teal-Emerald), #059669 (Crisp Emerald)
+#  Active Tint Fill:        #ECFDF5, Active Text: #065F46
+#  Secondary Data Accents:  #0284C7 (Sky Slate), #6366F1 (Indigo Uncertainty)
+#  Typography Hierarchy:    #0F172A (Primary), #334155 (Body), #64748B (Muted)
+#  Semantic Status Tokens:
+#    Good / High Conf:      #15803D text on #F0FDF4 badge
+#    Moderate / Med Tier:   #B45309 text on #FFFBEB badge
+#    Poor / High Alert:     #B91C1C text on #FEF2F2 badge
 # ─────────────────────────────────────────────────────────────────────────────
 LIGHT_TOKENS = {
     "--bg-base":         "#F8FAFC",
@@ -27,32 +29,26 @@ LIGHT_TOKENS = {
     "--border":          "#E2E8F0",
     "--border-hover":    "#CBD5E1",
     "--text-primary":    "#0F172A",
-    "--text-secondary":  "#475569",
+    "--text-secondary":  "#334155",
     "--text-muted":      "#64748B",
     "--accent-forest":   "#064E3B",
     "--accent-emerald":  "#059669",
     "--accent-teal":     "#0F766E",
     "--accent-amber":    "#B45309",
-    "--accent-orange":   "#B45309",
-    "--accent-danger":   "#DC2626",
-    "--accent-red":      "#DC2626",
-    "--accent-green":    "#059669",
-    "--accent-purple":   "#7C3AED",
-    "--accent-blue":     "#059669",  # Emerald token alias
-    "--primary":         "#059669",
-    "--secondary":       "#0F766E",
+    "--accent-danger":   "#B91C1C",
+    "--accent-sky":      "#0284C7",
+    "--accent-indigo":   "#6366F1",
     "--accent-tint":     "#ECFDF5",
     "--accent-tint-brd": "#A7F3D0",
     "--gradient-hero":   "linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 70%, #F0FDF4 100%)",
-    "--gradient-card":   "#FFFFFF",
-    "--shadow-card":     "0 1px 3px rgba(15, 23, 42, 0.03), 0 1px 2px rgba(15, 23, 42, 0.02)",
+    "--shadow-card":     "0 1px 3px rgba(15, 23, 42, 0.05)",
     "--plotly-bg":       "#FFFFFF",
     "--plotly-paper":    "#FFFFFF",
     "--plotly-text":     "#0F172A",
     "--plotly-grid":     "#F1F5F9",
 }
 
-DARK_TOKENS = LIGHT_TOKENS  # Pure high-contrast editorial light system
+DARK_TOKENS = LIGHT_TOKENS
 
 AQI_COLORS = {
     "Good":                    "#15803D",
@@ -243,6 +239,64 @@ p, li {{
 [data-testid="stTextInput"] input:focus {{
     border-color: #059669 !important;
     box-shadow: 0 0 0 2px rgba(22, 101, 52, 0.15) !important;
+}}
+
+/* Radio horizontal navigation bar pills */
+div[data-testid="stRadio"] > div[role="radiogroup"] {{
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    background: #FFFFFF !important;
+    padding: 6px 10px !important;
+    border-radius: 10px !important;
+    border: 1px solid #E2E8F0 !important;
+    margin-bottom: 1.2rem !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+}}
+div[data-testid="stRadio"] > div[role="radiogroup"] > label {{
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 8px !important;
+    padding: 0.38rem 0.85rem !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+}}
+div[data-testid="stRadio"] > div[role="radiogroup"] > label:hover {{
+    background: #ECFDF5 !important;
+    border-color: #A7F3D0 !important;
+    color: #065F46 !important;
+}}
+div[data-testid="stRadio"] > div[role="radiogroup"] > label[data-checked="true"],
+div[data-testid="stRadio"] > div[role="radiogroup"] > label:has(input:checked) {{
+    background: #0F766E !important;
+    border-color: #0F766E !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 1px 3px rgba(15, 118, 110, 0.25) !important;
+}}
+div[data-testid="stRadio"] > div[role="radiogroup"] > label:has(input:checked) span,
+div[data-testid="stRadio"] > div[role="radiogroup"] > label:has(input:checked) p {{
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}}
+div[data-testid="stRadio"] > div[role="radiogroup"] > label span,
+div[data-testid="stRadio"] > div[role="radiogroup"] > label p {{
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    color: #334155 !important;
+}}
+div[data-testid="stRadio"] > div[role="radiogroup"] input[type="radio"] {{
+    display: none !important;
+}}
+
+/* Global Filter Bar Styling */
+.global-filter-bar {{
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 0.85rem 1.25rem 0.4rem;
+    margin-bottom: 1.3rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }}
 
 /* DataFrames */
@@ -515,8 +569,25 @@ p, li {{
     st.markdown(css, unsafe_allow_html=True)
 
 
-def render_sticky_top_navbar():
-    """Renders the sticky top navigation bar for the scrollable website layout."""
+def render_sticky_top_navbar(active_page: str = "Overview") -> str:
+    """
+    Renders an interactive sticky top navigation bar with dynamic page selection.
+    Uses st.pills / st.segmented_control if available, or lightweight pills to switch active_page.
+    """
+    PAGES = [
+        "Overview",
+        "AQI Analytics",
+        "Weather Analysis",
+        "Locality AQI Map",
+        "Exposure Equity",
+        "Prediction Studio",
+        "Explainable AI",
+        "Fairness Evaluation",
+        "Data Confidence",
+        "Recommendations",
+        "About Project",
+    ]
+
     st.markdown("""
     <div class="top-nav-container">
         <div class="top-nav-inner">
@@ -527,48 +598,50 @@ def render_sticky_top_navbar():
                     <div style="font-size:0.65rem; color:#64748B; font-weight:600; letter-spacing:0.04em;">ENVIRONMENTAL DECISION SUPPORT</div>
                 </div>
             </div>
-            <nav class="nav-links">
-                <a href="#overview" class="nav-link">Overview</a>
-                <a href="#analytics" class="nav-link">Analytics</a>
-                <a href="#weather" class="nav-link">Weather</a>
-                <a href="#map" class="nav-link">Map</a>
-                <a href="#equity" class="nav-link">Equity</a>
-                <a href="#predict" class="nav-link">Prediction</a>
-                <a href="#xai" class="nav-link">Explainability</a>
-                <a href="#fairness" class="nav-link">Fairness</a>
-                <a href="#confidence" class="nav-link">Confidence</a>
-                <a href="#recommendations" class="nav-link">Recommendations</a>
-                <a href="#about" class="nav-link">About</a>
-            </nav>
-            <div class="student-meta-badge" style="background:#ECFDF5; border:1px solid #A7F3D0; color:#064E3B; font-weight:700;">
-                <span class="pulse-dot"></span> System Live · Decision Support Platform
+            <div class="student-meta-badge" style="background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46; font-weight:700;">
+                <span class="pulse-dot"></span> System Live · Phagwara–Jalandhar–LPU Corridor
             </div>
         </div>
     </div>
     """, unsafe_allow_html=True)
 
+    # Dynamic Navigation Control
+    nav_col = st.container()
+    with nav_col:
+        # Check if pills or radio horizontal is best
+        curr_idx = PAGES.index(active_page) if active_page in PAGES else 0
+        selected = st.radio(
+            "Navigation View",
+            options=PAGES,
+            index=curr_idx,
+            horizontal=True,
+            label_visibility="collapsed",
+            key="global_nav_radio"
+        )
+    return selected
+
 
 def plotly_theme(theme: str = "Light") -> dict:
-    """Returns Plotly layout dictionary styled with the Emerald & Slate palette."""
+    """Returns Plotly layout dictionary styled with Nordic Slate & Botanical Emerald palette."""
     return dict(
         paper_bgcolor="#FFFFFF",
         plot_bgcolor="#FFFFFF",
         font_color="#0F172A",
         font_family="'Plus Jakarta Sans', -apple-system, sans-serif",
-        colorway=["#059669", "#0F766E", "#B45309", "#DC2626", "#7C3AED", "#475569"],
+        colorway=["#059669", "#0F766E", "#0284C7", "#6366F1", "#B45309", "#B91C1C", "#64748B"],
         xaxis=dict(
             gridcolor="#F1F5F9",
             zerolinecolor="#F1F5F9",
             showgrid=True,
             linecolor="#E2E8F0",
-            tickfont=dict(size=11, color="#475569"),
+            tickfont=dict(size=11, color="#334155"),
         ),
         yaxis=dict(
             gridcolor="#F1F5F9",
             zerolinecolor="#F1F5F9",
             showgrid=True,
             linecolor="#E2E8F0",
-            tickfont=dict(size=11, color="#475569"),
+            tickfont=dict(size=11, color="#334155"),
         ),
         margin=dict(l=45, r=20, t=40, b=45),
     )

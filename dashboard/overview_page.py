@@ -7,7 +7,7 @@ import streamlit as st
 import plotly.graph_objects as go
 import pandas as pd
 import numpy as np
-from dashboard.data_loader import load_all_data
+from dashboard.data_loader import load_all_data, get_filtered_dataset
 from dashboard.theme_manager import (
     get_tokens, section_header, aqi_category_color, apply_plotly_theme, hex_to_rgba,
 )
@@ -17,7 +17,8 @@ def render_overview():
     t = get_tokens(theme)
 
     try:
-        df, test_eval_df, model_metrics, fairness_metrics, metadata = load_all_data()
+        raw_df, test_eval_df, model_metrics, fairness_metrics, metadata = load_all_data()
+        df = get_filtered_dataset(raw_df)
     except Exception as e:
         st.error(f"Data loading error: {e}")
         return
@@ -187,17 +188,17 @@ def render_overview():
     q1, q2, q3, q4 = st.columns(4)
     with q1:
         if st.button("🗺️ Open Locality Map", use_container_width=True):
-            st.session_state["page"] = "🗺️ Locality AQI Map"
+            st.session_state["active_page"] = "Locality AQI Map"
             st.rerun()
     with q2:
-        if st.button("🔮 Localized Forecasting", use_container_width=True):
-            st.session_state["page"] = "🔮 Prediction & Forecasting"
+        if st.button("🔮 Prediction Studio", use_container_width=True):
+            st.session_state["active_page"] = "Prediction Studio"
             st.rerun()
     with q3:
-        if st.button("⚖️ Exposure Disparities", use_container_width=True):
-            st.session_state["page"] = "⚖️ Exposure Equity"
+        if st.button("⚖️ Exposure Equity", use_container_width=True):
+            st.session_state["active_page"] = "Exposure Equity"
             st.rerun()
     with q4:
         if st.button("💡 View Recommendations", use_container_width=True):
-            st.session_state["page"] = "💡 Recommendations"
+            st.session_state["active_page"] = "Recommendations"
             st.rerun()

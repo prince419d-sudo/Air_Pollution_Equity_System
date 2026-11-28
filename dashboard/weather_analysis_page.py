@@ -8,7 +8,7 @@ import plotly.graph_objects as go
 import plotly.express as px
 import pandas as pd
 import numpy as np
-from dashboard.data_loader import load_all_data
+from dashboard.data_loader import load_all_data, get_filtered_dataset
 from dashboard.theme_manager import (
     get_tokens, section_header, apply_plotly_theme, add_polyfit_trendline,
 )
@@ -18,7 +18,8 @@ def render_weather_analysis():
     t = get_tokens(theme)
 
     try:
-        df, _, _, _, _ = load_all_data()
+        raw_df, _, _, _, _ = load_all_data()
+        df = get_filtered_dataset(raw_df)
     except Exception as e:
         st.error(f"Error loading data: {e}")
         return

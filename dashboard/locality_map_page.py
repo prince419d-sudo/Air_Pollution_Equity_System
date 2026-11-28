@@ -7,7 +7,7 @@ import streamlit as st
 import plotly.graph_objects as go
 import pandas as pd
 import numpy as np
-from dashboard.data_loader import load_all_data
+from dashboard.data_loader import load_all_data, get_filtered_dataset
 from dashboard.theme_manager import (
     get_tokens, section_header, aqi_category_color, apply_plotly_theme,
 )
@@ -17,7 +17,8 @@ def render_locality_map():
     t = get_tokens(theme)
 
     try:
-        df, _, _, _, _ = load_all_data()
+        raw_df, _, _, _, _ = load_all_data()
+        df = get_filtered_dataset(raw_df)
     except Exception as e:
         st.error(f"Error loading map data: {e}")
         return
@@ -165,8 +166,34 @@ def render_locality_map():
         st.plotly_chart(fig_map, use_container_width=True)
 
     with col_table:
-        section_header("📋", "Locality Spatial Telemetry", "Coordinates, mean AQI, and station density")
+        section_header("📋", "Locality Spatial Telemetry", "Interactive locality inspection and export")
         
+        # Locality Inspector Selector
+        loc_list = sorted(filtered_loc["locality"].tolist())
+        selected_insp = st.selectbox("Inspect Locality Details:", options=loc_list, key="map_insp_loc") if loc_list else None
+        
+        if selected_insp:
+            insp_data = filtered_loc[filtered_loc["locality"] == selected_insp].iloc[0]
+            cat_label, cat_col = aqi_category_color(insp_data["aqi"])
+            st.markdown(f"""
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-left:4px solid {cat_col}; border-radius:10px; padding:0.85rem 1.1rem; margin-bottom:0.8rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <div style="font-size:0.95rem; font-weight:800; color:#0F172A;">{insp_data['locality']}</div>
+                        <div style="font-size:0.75rem; color:#64748B;">📍 {insp_data['lat']:.4f}°N, {insp_data['lon']:.4f}°E · Tier: {insp_data['density']}</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <span style="font-size:1.35rem; font-weight:800; color:{cat_col}; font-variant-numeric:tabular-nums;">{insp_data['aqi']:.1f}</span>
+                        <div style="font-size:0.68rem; font-weight:700; color:#64748B;">{cat_label}</div>
+                    </div>
+                </div>
+                <div style="margin-top:0.6rem; padding-top:0.5rem; border-top:1px solid #F1F5F9; font-size:0.76rem; color:#334155; display:flex; justify-content:space-between;">
+                    <span>Station Density: <strong>{insp_data['station_density']:.2f} st/km²</strong></span>
+                    <span>Confidence: <strong>{insp_data['data_conf']}</strong></span>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+
         display_tbl = filtered_loc[["locality", "aqi", "density", "station_density", "data_conf"]].copy()
         display_tbl["aqi"] = display_tbl["aqi"].round(1)
         display_tbl["station_density"] = display_tbl["station_density"].round(2)
@@ -178,4 +205,15 @@ def render_locality_map():
             "data_conf": "Confidence"
         }).sort_values("Mean AQI", ascending=False)
 
-        st.dataframe(display_tbl, use_container_width=True, height=440, hide_index=True)
+        st.dataframe(display_tbl, use_container_width=True, height=270, hide_index=True)
+
+        # CSV Download Button
+        csv_data = display_tbl.to_csv(index=False).encode('utf-8')
+        st.download_button(
+            label="📥 Export Spatial Telemetry (CSV)",
+            data=csv_data,
+            file_name="locality_spatial_telemetry_lpu.csv",
+            mime="text/csv",
+            use_container_width=True,
+            key="dl_spatial_csv"
+        )

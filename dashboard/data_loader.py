@@ -83,3 +83,30 @@ def load_all_data() -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, Any], Dict[st
             metadata = json.load(f)
 
     return df, test_eval_df, model_metrics, fairness_metrics, metadata
+
+
+def get_filtered_dataset(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Applies the global filter settings from st.session_state (locality, tier, time horizon)
+    to the dataframe in real time.
+    """
+    filtered = df.copy()
+    loc = st.session_state.get("global_locality_filter", "All Monitored Localities")
+    tier = st.session_state.get("global_tier_filter", "All Tiers")
+    horizon = st.session_state.get("global_time_horizon", "Complete Dataset (3,000 hrs)")
+
+    if loc and loc != "All Monitored Localities":
+        filtered = filtered[filtered["locality"] == loc]
+
+    if tier and tier != "All Tiers":
+        tier_clean = tier.replace(" Density", "").strip()
+        filtered = filtered[filtered["monitoring_density_category"] == tier_clean]
+
+    if horizon == "Peak Winter Stagnation":
+        # Stagnation typically has wind speed < 2.5 m/s or humidity > 60%
+        if "wind_speed_mps" in filtered.columns:
+            filtered = filtered[filtered["wind_speed_mps"] <= 3.0]
+    elif horizon == "Recent Monitoring Cycle":
+        filtered = filtered.tail(min(len(filtered), 1000))
+
+    return filtered
